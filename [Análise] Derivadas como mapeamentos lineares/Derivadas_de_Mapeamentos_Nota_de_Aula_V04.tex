@@ -1,0 +1,878 @@
+% !TeX program = pdflatex
+% Fonte LaTeX único em UTF-8. Para compilar, salve com a extensão .tex
+% e execute latexmk -pdf. A capa e a ilustração integram este arquivo.
+\documentclass[a4paper,11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{brazilian}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.45cm,headheight=15pt]{geometry}
+\usepackage{microtype}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs,tabularx}
+\usepackage{hyperref}
+
+\newcommand{\TituloNota}{Derivadas de mapeamentos}
+\newcommand{\SubtituloNota}{Aproximação linear, matriz jacobiana e operadores diferenciais}
+\newcommand{\DataNota}{5 de dezembro de 2026}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue,
+  pdftitle={Derivadas de mapeamentos},
+  pdfauthor={Osvaldo L. Santos-Pereira},
+  pdfsubject={Nota de aula sobre diferenciabilidade e cálculo vetorial},
+  pdfkeywords={diferenciabilidade, aproximação linear, jacobiana, cálculo vetorial}
+}
+\urlstyle{same}
+\addto\captionsbrazilian{\renewcommand{\contentsname}{Sumário}}
+\addto\captionsbrazilian{\renewcommand{\refname}{Referências}}
+\renewcommand{\proofname}{Demonstração}
+\setlength{\parindent}{13.6pt}
+\setlength{\parskip}{2pt}
+\setcounter{tocdepth}{2}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Lin}{\mathcal{L}}
+\newcommand{\norma}[1]{\lVert #1\rVert}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Rot}{rot}
+\DeclareMathOperator{\sen}{sen}
+
+\numberwithin{equation}{section}
+\theoremstyle{definition}
+\newtheorem{definicao}{Definição}[section]
+\newtheorem{exemplo}[definicao]{Exemplo}
+\theoremstyle{plain}
+\newtheorem{proposicao}[definicao]{Proposição}
+\newtheorem{teorema}[definicao]{Teorema}
+
+
+% Ilustração da capa. As duas malhas são as imagens da mesma malha
+% uniforme no quadrado [-1,1]^2 por F e por sua parte linear L.
+\newcommand{\IlustracaoNota}{%
+  \begin{tikzpicture}[
+    x=1.8cm,y=1.8cm,
+    linha de malha/.style={draw=ColecaoAzul!58,line width=.46pt},
+    linha central/.style={draw=ColecaoAzul,line width=.87pt},
+    curva/.style={domain=-1:1,samples=25,variable=\passo}
+  ]
+    \foreach \valor in {-1,-.666667,-.333333,.333333,.666667,1}{
+      \draw[linha de malha] plot[curva]
+        ({\passo+\valor/3+\valor*\valor/4},{\valor+\passo/5-\passo*\passo/4});
+      \draw[linha de malha] plot[curva]
+        ({\valor+\passo/3+\passo*\passo/4},{\passo+\valor/5-\valor*\valor/4});
+    }
+    \draw[linha central] plot[curva] ({\passo},{\passo/5-\passo*\passo/4});
+    \draw[linha central] plot[curva] ({\passo/3+\passo*\passo/4},{\passo});
+    \fill[ColecaoTitulo] (0,0) circle (2.25pt);
+
+    \node[text=ColecaoAzul] at (2.04,-.04) {\Large\(\approx\)};
+    \begin{scope}[xshift=7.02cm]
+      \foreach \valor in {-1,-.666667,-.333333,.333333,.666667,1}{
+        \draw[linha de malha]
+          ({-1+\valor/3},{\valor-1/5}) -- ({1+\valor/3},{\valor+1/5});
+        \draw[linha de malha]
+          ({\valor-1/3},{-1+\valor/5}) -- ({\valor+1/3},{1+\valor/5});
+      }
+      \draw[linha central] (-1,-.2) -- (1,.2);
+      \draw[linha central] ({-1/3},-1) -- ({1/3},1);
+      \fill[ColecaoTitulo] (0,0) circle (2.25pt);
+    \end{scope}
+    \node[text=ColecaoAzul] at (.17,-1.90) {Imagem pelo mapeamento};
+    \node[text=ColecaoAzul] at (3.90,-1.90) {Imagem pela aproximação afim};
+  \end{tikzpicture}%
+}
+\newcommand{\FormulaCapa}{%
+  \(f(a+h)=f(a)+Df(a)[h]+o\bigl(\norma{h}\bigr)\).%
+}
+\newcommand{\LegendaCapa}{%
+  As linhas que cruzam o ponto marcado têm, nesse ponto, as mesmas retas tangentes nos dois painéis.%
+}
+
+% Identidade editorial reutilizável — Notas de aula em matemática elementar.
+% Requer TikZ, xcolor, hyperref, fancyhdr, booktabs e tabularx.
+\definecolor{ColecaoAzul}{HTML}{335B78}
+\definecolor{ColecaoTitulo}{HTML}{182B3A}
+\definecolor{ColecaoCinza}{HTML}{627480}
+\definecolor{ColecaoClaro}{HTML}{E4EDF3}
+\newcommand{\NomeColecao}{Notas de aula em matemática elementar}
+\newcommand{\AutorColecao}{Osvaldo L. Santos-Pereira}
+\newcommand{\AfiliacaoColecao}{Instituto de Física, Universidade Federal do Rio de Janeiro}
+\newcommand{\EmailColecao}{\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}}
+\newcommand{\OrcidColecao}{\href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}
+\newcommand{\BioColecao}{Doutor em Física pela Universidade Federal do Rio de Janeiro (UFRJ), realiza pós-doutorado em Física na mesma instituição. Desenvolve pesquisas em relatividade geral, equações diferenciais, álgebra e econofísica. Atua em ciência de dados, inteligência artificial e educação científica. No canal educacional, apresenta em português aulas de física e matemática e discute estratégias de resolução de problemas.}
+\newcommand{\PerfilColecao}[3]{#1 & \href{#2}{#3}\\}
+% Posicionamento em pontos PDF (bp): mesmos filetes e margens do exemplar de referência.
+\newcommand{\CabecalhoCapa}{%
+  \node[anchor=north west,inner sep=0pt,text=ColecaoAzul] at (69.45,70) {\small\scshape\NomeColecao};
+  \draw[ColecaoAzul,line width=.65bp] (69.45,95.586) -- (525.827,95.586);
+}
+\newcommand{\CapaColecao}{%
+\thispagestyle{empty}%
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,shift={(current page.north west)}]
+\CabecalhoCapa
+\node[anchor=north,inner sep=0pt,text=ColecaoTitulo] at (297.638,140) {\fontsize{27.8}{32}\selectfont\bfseries\TituloNota};
+\node[anchor=north,inner sep=0pt] at (297.638,180) {\large\SubtituloNota};
+\node[anchor=center,inner sep=0pt] at (297.638,355) {\resizebox{12.5cm}{!}{\IlustracaoNota}};
+\node[anchor=north,inner sep=0pt,text=ColecaoTitulo] at (297.638,502) {\normalsize\FormulaCapa};
+\node[anchor=north,inner sep=0pt,text=ColecaoCinza,text width=444bp,align=center] at (297.638,548) {\small\LegendaCapa};
+\draw[ColecaoAzul,line width=.65bp] (69.45,676.184) -- (525.827,676.184);
+\node[anchor=north,inner sep=0pt] at (297.638,692) {\large\AutorColecao};
+\node[anchor=north,inner sep=0pt] at (297.638,714) {\small\AfiliacaoColecao};
+\node[anchor=north,inner sep=0pt] at (297.638,730) {\small\EmailColecao\enspace$\cdot$\enspace ORCID: \OrcidColecao};
+\node[anchor=north,inner sep=0pt] at (297.638,752) {\small\DataNota};
+\end{tikzpicture}\null\clearpage}
+\newcommand{\ContracapaColecao}{%
+\thispagestyle{empty}%
+\begin{tikzpicture}[remember picture,overlay,x=1bp,y=-1bp,shift={(current page.north west)}]
+\CabecalhoCapa
+\node[anchor=north west,inner sep=0pt,text=ColecaoTitulo] at (83,132) {\LARGE\bfseries Sobre o autor};
+\node[anchor=north west,inner sep=0pt] at (83,169.7) {\large\AutorColecao};
+\node[anchor=north west,inner sep=0pt] at (83,190) {\small\AfiliacaoColecao};
+\node[anchor=north west,inner sep=0pt] at (83,204) {\small\EmailColecao};
+\node[anchor=north west,inner sep=0pt,text width=456.378bp,align=justify] at (69.45,231) {\hspace*{13.55bp}\BioColecao};
+\node[anchor=north west,inner sep=0pt,text=ColecaoTitulo] at (83,314) {\large\bfseries Identificação e redes científicas};
+\node[anchor=north west,inner sep=0pt] at (69.45,332) {\renewcommand{\arraystretch}{1.22}\begin{tabularx}{456.378bp}{@{}p{152bp}X@{}}
+\toprule
+\PerfilColecao{ORCID}{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}
+\PerfilColecao{Currículo Lattes}{https://lattes.cnpq.br/6730251976463283}{6730251976463283}
+\PerfilColecao{Google Scholar}{https://scholar.google.com/citations?user=HIZp0X8AAAAJ\&hl=en}{Perfil de publicações e citações}
+\PerfilColecao{ResearchGate}{https://www.researchgate.net/profile/Osvaldo-Santos-Pereira}{Osvaldo Santos-Pereira}
+\bottomrule
+\end{tabularx}};
+\node[anchor=north west,inner sep=0pt,text=ColecaoTitulo] at (83,416.8) {\large\bfseries Divulgação, educação e redes profissionais};
+\node[anchor=north west,inner sep=0pt] at (69.45,434.8) {\renewcommand{\arraystretch}{1.22}\begin{tabularx}{456.378bp}{@{}p{152bp}X@{}}
+\toprule
+\PerfilColecao{Página pessoal}{https://ozsp12.github.io/}{ozsp12.github.io}
+\PerfilColecao{YouTube (Educacional)}{https://www.youtube.com/@ozlsp12}{@ozlsp12}
+\PerfilColecao{YouTube (Research)}{https://www.youtube.com/@olsp1982}{@olsp1982}
+\PerfilColecao{LinkedIn}{https://www.linkedin.com/in/ozsp12}{/in/ozsp12}
+\PerfilColecao{GitHub}{https://github.com/ozsp12}{ozsp12}
+\PerfilColecao{Substack}{https://substack.com/@olsp1982}{@olsp1982}
+\PerfilColecao{Medium}{https://medium.com/@ozsp12}{@ozsp12}
+\PerfilColecao{X}{https://x.com/ozsp12}{@ozsp12}
+\PerfilColecao{TikTok}{https://www.tiktok.com/@ozsp12}{@ozsp12}
+\bottomrule
+\end{tabularx}};
+\draw[ColecaoAzul,line width=.65bp] (69.45,772.117) -- (525.827,772.117);
+\end{tikzpicture}\null\clearpage}
+\newcommand{\EstiloCorpoColecao}{%
+\pagestyle{fancy}\fancyhf{}%
+\fancyhead[L]{\small\TituloNota}%
+\fancyfoot[L]{\small\AutorColecao}\fancyfoot[R]{\thepage}%
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{.4pt}}
+\newcommand{\AberturaColecao}{\CapaColecao\ContracapaColecao\EstiloCorpoColecao}
+
+\begin{document}
+\AberturaColecao
+
+\section*{Resumo}
+\addcontentsline{toc}{section}{Resumo}
+A derivada de um mapeamento entre espaços euclidianos descreve, por uma
+transformação linear, a variação de primeira ordem do mapeamento perto de
+um ponto. Construímos essa noção a partir de restrições a retas e demonstramos
+quando a matriz de derivadas parciais representa o diferencial. Em seguida,
+calculamos jacobianas de funções escalares e vetoriais. Obtemos o
+gradiente a partir do diferencial e relacionamos o divergente e o
+rotacional à matriz jacobiana.
+A nota inclui um contraexemplo de diferenciabilidade e três exercícios
+com respostas comentadas.
+
+\noindent\textbf{Palavras-chave.}
+Diferenciabilidade, aproximação linear, matriz jacobiana, cálculo vetorial.
+
+\begingroup
+\hypersetup{linkcolor=black}
+\tableofcontents
+\endgroup
+
+\clearpage
+\section{Introdução}
+\label{sec:introducao}
+
+Para uma função \(f\) de uma variável derivável em \(a\), podemos
+escrever \(f(a+h)=f(a)+f'(a)h+r(h)\), em que o erro \(r(h)\) satisfaz
+\(r(h)/h\to0\) quando \(h\to0\). Assim, \(f'(a)h\) aproxima o incremento
+da função. Em várias dimensões, o deslocamento é um vetor e o incremento
+também pode ser vetorial. A generalização consiste em usar uma
+transformação linear no lugar da multiplicação por \(f'(a)\) e
+examinar a razão entre a norma do erro e a norma do deslocamento.
+
+A capa ilustra essa ideia para o mapeamento \(F\colon\R^2\to\R^2\)
+definido por
+\be
+  \label{eq:mapa-capa}
+  F(x,y)=\left(x+\frac{y}{3}+\frac{y^2}{4},\;
+               y+\frac{x}{5}-\frac{x^2}{4}\right).
+\ee
+O painel esquerdo mostra como \(F\), em \eqref{eq:mapa-capa}, transforma
+as linhas de coordenadas constantes no quadrado \([-1,1]^2\). No painel
+direito, a mesma malha é
+transformada pela aplicação linear
+\(L(x,y)=(x+y/3,\,y+x/5)\). Os painéis usam a mesma escala, e o ponto
+marcado é a origem. Para \(h=(h_1,h_2)\), o erro da aproximação é
+\be
+  \label{eq:resto-capa}
+  F(h)-L(h)=\tfrac14(h_2^2,-h_1^2),\qquad
+  \norma{F(h)-L(h)}
+  =\tfrac14\sqrt{h_1^4+h_2^4}
+  \le \tfrac14\norma{h}^2.
+\ee
+Ao dividir a estimativa \eqref{eq:resto-capa} por \(\norma{h}\), obtemos
+uma quantidade que tende a zero. Temos, assim, um exemplo concreto do
+tipo de aproximação que será formalizado na Seção~\ref{sec:diferenciabilidade}.
+
+Para verificar \eqref{eq:resto-capa} com números, tome \(h=(s,s)\) com
+\(s>0\). A norma do erro é \((\sqrt{2}/4)s^2\), a norma do deslocamento é
+\(\sqrt{2}\,s\), e a razão entre elas é \(s/4\).
+\begin{center}
+  \begin{tabular}{@{}cc@{}}
+    \toprule
+    Passo \(s\) & Razão \(\norma{F(h)-L(h)}/\norma{h}\) \\
+    \midrule
+    \(0{,}1\)  & \(0{,}025\)  \\
+    \(0{,}01\) & \(0{,}0025\) \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+Dividir o passo por \(10\) divide essa razão por \(10\).
+
+Leitores do ensino médio que conhecem derivadas de uma variável, vetores
+e o produto de uma matriz por um vetor podem seguir o percurso essencial.
+Ele inclui as Seções~\ref{sec:introducao} e~\ref{sec:preliminares}, a
+definição e o enunciado da Proposição~\ref{prop:unicidade} na
+Subseção~\ref{subsec:diferencial-ponto}, a Subseção~\ref{subsec:coordenadas}
+sem a demonstração do teorema, a Subseção~\ref{subsec:escalar}, a
+Seção~\ref{sec:exemplos} e os exemplos da Seção~\ref{sec:operadores}.
+Em uma primeira leitura, são opcionais as demonstrações, o
+Exemplo~\ref{ex:contra-direcional}, a Subseção~\ref{subsec:operador}
+e a interpretação de área e volume na Subseção~\ref{subsec:divergente}.
+
+\section{Preliminares}
+\label{sec:preliminares}
+
+Uma forma de estudar a variação de uma função de várias variáveis é fixar
+uma direção e restringir a função à reta que passa pelo ponto em estudo.
+A derivada parcial aparece quando a direção escolhida é a de um dos eixos
+coordenados. A interpretação da derivada como aplicação linear e o estudo
+das derivadas parciais seguem a formulação usual em análise no espaço
+euclidiano \cite{lima}.
+
+\subsection{Derivadas ao longo de retas}
+
+Ao longo da nota, \(U\subset\R^n\) é aberto, \(a\in U\),
+\(f\colon U\to\R^m\) e \(\norma{\cdot}\) denota a norma euclidiana no espaço
+correspondente. Para \(v\in\R^n\), existe \(\varepsilon>0\) tal que
+\(\lambda_v(t)=a+tv\) pertence a \(U\) se \(|t|<\varepsilon\). Essa propriedade
+decorre da existência de uma bola aberta centrada em \(a\) e contida em \(U\).
+
+\begin{definicao}[Derivada direcional]
+A derivada de \(f\) em \(a\) na direção determinada por \(v\), com a
+parametrização \(t\mapsto a+tv\), é o vetor
+\be
+  \label{eq:direcional}
+  D_v f(a)
+  = (f\circ\lambda_v)'(0)
+  = \lim_{t\to0}\frac{f(a+tv)-f(a)}{t},
+\ee
+quando o limite existe. Para \(v=0\), o caminho é constante e a derivada é zero.
+\end{definicao}
+
+As coordenadas de \(v\) determinam a velocidade com que a reta é percorrida.
+Quando \(\norma{v}=1\), a derivada em \eqref{eq:direcional} mede a variação
+por unidade de comprimento orientado na reta. Escrevendo
+\(f=(f_1,\ldots,f_m)\) e denotando por \(e_j\) o \(j\)-ésimo vetor da base
+canônica de \(\R^n\), definimos
+\be
+  \label{eq:parcial}
+  \partial_j f_i(a)
+  = \frac{\partial f_i}{\partial x_j}(a)
+  = \lim_{t\to0}\frac{f_i(a+te_j)-f_i(a)}{t},
+  \qquad 1\le i\le m,\quad 1\le j\le n.
+\ee
+Assim, \(D_{e_j}f(a)\) reúne as derivadas dos \(m\) componentes em relação
+à mesma coordenada \(x_j\). Cada limite em \eqref{eq:parcial} mantém fixas
+as outras coordenadas.
+
+\section{Diferenciabilidade e aproximação linear}
+\label{sec:diferenciabilidade}
+
+A diferenciabilidade exige que uma única transformação linear descreva,
+com erro de ordem menor que o deslocamento, as variações de \(f\) em torno
+de \(a\). Essa propriedade determina a derivada de modo único e permite
+recuperar as derivadas direcionais a partir dela.
+
+\subsection{O diferencial em um ponto}
+\label{subsec:diferencial-ponto}
+
+\begin{definicao}[Diferenciabilidade]
+Denote por \(\Lin(\R^n,\R^m)\) o espaço das transformações lineares de
+\(\R^n\) em \(\R^m\). Dizemos que \(f\) é diferenciável em \(a\) quando existe
+\(T\in\Lin(\R^n,\R^m)\) tal que
+\be
+  \label{eq:frechet}
+  \lim_{\substack{h\to0\\h\ne0}}
+  \frac{\norma{f(a+h)-f(a)-T(h)}}{\norma{h}}=0.
+\ee
+Escrevemos \(T=Df(a)\) e chamamos essa transformação de derivada total ou
+diferencial de \(f\) em \(a\).
+\end{definicao}
+
+A transformação \(Df(a)\) também é chamada derivada de Fréchet de
+\(f\) em \(a\). Se \(r_a(h)=f(a+h)-f(a)-Df(a)[h]\), a condição \eqref{eq:frechet} equivale a
+\be
+  \label{eq:linearizacao}
+  f(a+h)=f(a)+Df(a)[h]+r_a(h),
+  \qquad r_a(h)=o(\norma{h}).
+\ee
+Escrever \(r_a(h)=o(\norma{h})\) significa que o quociente
+\(\norma{r_a(h)}/\norma{h}\) tende a zero quando \(h\to0\).
+O limite vale mesmo quando a direção de \(h\) muda ao se aproximar da
+origem. A função \(x\mapsto f(a)+Df(a)[x-a]\) é a aproximação afim em
+\(a\), e o termo \(Df(a)[h]\) fornece a parte linear do incremento.
+
+\begin{proposicao}\label{prop:unicidade}
+Se \(f\) é diferenciável em \(a\), então \(f\) é contínua em \(a\) e
+\be
+  \label{eq:acao}
+  D_v f(a)=Df(a)[v]\qquad\text{para todo }v\in\R^n.
+\ee
+Em particular, a transformação \(Df(a)\) é única.
+\end{proposicao}
+
+\begin{proof}
+Toda transformação linear entre espaços euclidianos de dimensão finita é
+contínua. Logo, em \eqref{eq:linearizacao}, tanto \(Df(a)[h]\) quanto
+\(r_a(h)\) tendem a zero quando \(h\to0\), o que dá a continuidade. Se
+\(v\ne0\), tomamos \(h=tv\) e dividimos o incremento por \(t\). Pela
+linearidade, o quociente é \(Df(a)[v]+r_a(tv)/t\). O segundo termo tende
+a zero, pois sua norma é \(\norma{v}\,\norma{r_a(tv)}/\norma{tv}\).
+Para \(v=0\), ambos os membros de \eqref{eq:acao} são zero. A identidade
+\eqref{eq:acao} determina o valor da transformação em cada vetor e,
+portanto, garante a unicidade.
+\end{proof}
+
+\begin{exemplo}[Mapeamentos lineares e afins]
+Se \(L\colon\R^n\to\R^m\) é linear e \(b\in\R^m\), a aplicação
+\(f(x)=L(x)+b\) satisfaz \(f(a+h)-f(a)=L(h)\) em todo ponto.
+Assim, \(Df(a)=L\) e o resto em \eqref{eq:linearizacao} é identicamente
+nulo. Para \(b=0\), a derivada do mapeamento linear é o próprio mapeamento.
+\end{exemplo}
+
+\subsection{O que as derivadas direcionais garantem}
+
+\begin{exemplo}[Derivadas em todas as direções sem diferenciabilidade]\label{ex:contra-direcional}
+Considere \(g\colon\R^2\to\R\) dada por
+\be
+  \label{eq:contra}
+  g(x,y)=
+  \begin{cases}
+    \dfrac{x^3y}{x^4+y^2}, & (x,y)\ne(0,0),\\[4pt]
+    0, & (x,y)=(0,0).
+  \end{cases}
+\ee
+Em \eqref{eq:contra}, a desigualdade \(2|x^2y|\le x^4+y^2\) dá
+\(|g(x,y)|\le |x|/2\), de modo que \(g\) é contínua na origem.
+Para \(v=(u,w)\) com \(w\ne0\), temos
+\be
+  \label{eq:contra-reta}
+  \frac{g(tu,tw)-g(0,0)}{t}
+  =\frac{t u^3w}{t^2u^4+w^2}\longrightarrow 0.
+\ee
+Se \(w=0\), o quociente é identicamente nulo. Logo, todas as derivadas
+direcionais na origem são zero e, por \eqref{eq:acao}, a única candidata
+a diferencial é a transformação nula. Ao longo da parábola \(y=x^2\),
+porém, \(g(x,x^2)=x/2\) para \(x\ne0\), e
+\be
+  \label{eq:contra-parabola}
+  \frac{|g(x,x^2)|}{\norma{(x,x^2)}}
+  =\frac{1}{2\sqrt{1+x^2}}\longrightarrow\frac12.
+\ee
+A condição \eqref{eq:frechet} falha. Para ver como a convergência em
+\eqref{eq:contra-reta} depende da inclinação, tome \(v=(1,w)\) com
+\(w\ne0\), isto é, a reta \(y=wx\). Para \(x=t\ne0\), dividir o módulo
+do quociente de \eqref{eq:contra-reta} por \(\norma{v}=\sqrt{1+w^2}\)
+dá a expressão abaixo.
+\be
+  \label{eq:contra-inclinacao}
+  \frac{|g(x,wx)|}{\norma{(x,wx)}}
+  =\frac{|x|\,|w|}{(x^2+w^2)\sqrt{1+w^2}}.
+\ee
+A expressão \eqref{eq:contra-inclinacao} tende a zero quando \(x\to0\)
+para cada \(w\) fixado. Em \(|x|=|w|\), seu valor é
+\(1/(2\sqrt{1+w^2})\), que tende a \(1/2\) quando \(w\to0\). À medida que
+a reta se aproxima do eixo \(x\), há pontos cada vez mais próximos da
+origem em que o quociente permanece perto de \(1/2\). A parábola passa
+precisamente pelos pontos \((w,w^2)\) obtidos com \(x=w\), como em
+\eqref{eq:contra-parabola}. Isso demonstra a falta de convergência
+uniforme na inclinação.
+\end{exemplo}
+
+\section{Matriz jacobiana e gradiente}
+
+A jacobiana reúne as derivadas parciais dos componentes em uma matriz. A
+identidade \eqref{eq:acao} mostra por que suas colunas representam as imagens
+dos vetores da base canônica. Também veremos como a continuidade das
+parciais permite demonstrar a diferenciabilidade e como o produto interno
+identifica o diferencial escalar com o gradiente. Essa passagem entre
+transformações lineares e matrizes é desenvolvida em
+Hubbard e Hubbard \cite{hubbard}.
+
+\subsection{Representação em coordenadas}
+\label{subsec:coordenadas}
+
+Quando as derivadas parciais \eqref{eq:parcial} existem em \(a\), a matriz
+jacobiana de \(f\) em \(a\) é
+\be
+  \label{eq:jacobiana}
+  J_f(a)=\bigl(\partial_j f_i(a)\bigr)_{\substack{1\le i\le m\\1\le j\le n}}
+  =
+  \begin{pmatrix}
+    \partial_1 f_1(a)&\cdots&\partial_n f_1(a)\\
+    \vdots&\ddots&\vdots\\
+    \partial_1 f_m(a)&\cdots&\partial_n f_m(a)
+  \end{pmatrix}.
+\ee
+Há uma linha por componente de saída e uma coluna por coordenada de
+entrada. Se \(f\) for diferenciável em \(a\), então
+\(Df(a)[e_j]=D_{e_j}f(a)\), por \eqref{eq:acao}. Pela linearidade,
+para \(h=(h_1,\ldots,h_n)\), obtemos
+\be
+  \label{eq:incremento-coord}
+  \bigl(Df(a)[h]\bigr)_i
+  = \sum_{j=1}^n \partial_j f_i(a)\,h_j,\qquad 1\le i\le m.
+\ee
+Em forma matricial, com \(h\) escrito como vetor coluna,
+\be
+  \label{eq:produto-matriz}
+  Df(a)[h]=J_f(a)\,h,\qquad
+  h=\begin{pmatrix}h_1\\ \vdots\\ h_n\end{pmatrix}.
+\ee
+Assim, \(J_f(a)\) é a matriz de \(Df(a)\) nas bases canônicas, e o
+diferencial em si independe da escolha de coordenadas.
+
+\begin{teorema}[Critério das parciais contínuas]\label{thm:criterio}
+Se todas as derivadas parciais dos componentes de \(f\) existem em uma
+vizinhança de \(a\) e são contínuas em \(a\), então \(f\) é diferenciável
+em \(a\) e sua derivada é representada por \(J_f(a)\).
+\end{teorema}
+
+\begin{proof}
+Pelas hipóteses do teorema, escolhemos uma bola \(B\) centrada em
+\(a\) onde todas as parciais existem. A continuidade em \(a\) permite
+tomar \(B\) pequena o bastante para que sejam limitadas. Para
+\(\norma{h}\) menor que o raio de \(B\), seja \(\omega(h)\) o supremo
+de \(\lvert\partial_j f_i(x)-\partial_j f_i(a)\rvert\), tomado sobre
+\(1\le i\le m\), \(1\le j\le n\) e \(x\in B\) com
+\(\norma{x-a}\le\norma{h}\). Como há um número finito de parciais e
+cada uma é contínua em \(a\), \(\omega(h)\to0\) quando \(h\to0\).
+
+Comecemos com \(n=2\) e \(m=1\). Para \(a=(a_1,a_2)\) e \(h=(h_1,h_2)\),
+vamos de \(a\) a \((a_1,a_2+h_2)\) pelo segmento vertical e depois a
+\(a+h\) pelo segmento horizontal. Cada ponto do caminho está a uma
+distância de \(a\) no máximo \(\norma{h}\) e pertence a \(B\).
+O teorema do valor médio em uma variável fornece um ponto \(\xi_1\)
+no segmento horizontal e um ponto \(\xi_2\) no vertical. Se algum segmento se reduz a um ponto,
+escolhemos \(\xi_j\) nesse ponto e o termo correspondente é zero.
+Somando os incrementos, temos
+\begin{align}
+  f(a+h)-f(a)
+  &= \bigl[f(a_1+h_1,a_2+h_2)-f(a_1,a_2+h_2)\bigr] \notag\\
+  &\quad + \bigl[f(a_1,a_2+h_2)-f(a_1,a_2)\bigr] \notag\\
+  &= h_1\partial_1 f(\xi_1)+h_2\partial_2 f(\xi_2).
+  \label{eq:estimativa}
+\end{align}
+Os dois pontos satisfazem \(\norma{\xi_j-a}\le\norma{h}\), de modo que
+\(\lvert\partial_j f(\xi_j)-\partial_j f(a)\rvert\le\omega(h)\).
+Subtraindo \(h_1\partial_1 f(a)+h_2\partial_2 f(a)\) de
+\eqref{eq:estimativa}, o resto tem módulo no máximo
+\(\omega(h)(|h_1|+|h_2|)\le\sqrt{2}\,\omega(h)\norma{h}\), pela
+desigualdade de Cauchy--Schwarz. Isso dá o limite em \eqref{eq:frechet}.
+Para \(n\) coordenadas e \(m\) componentes, o mesmo argumento ao longo
+de \(n\) segmentos dá a cota \(\sqrt{mn}\,\omega(h)\norma{h}\) para a
+norma do resto e prova \eqref{eq:frechet} com \(T\) representada por
+\(J_f(a)\).
+\end{proof}
+
+Em particular, toda aplicação de classe \(C^1\), isto é, com todas as
+parciais existentes e contínuas no domínio aberto, é diferenciável.
+O Teorema~\ref{thm:criterio} dá uma condição suficiente. A
+diferenciabilidade em um ponto pode ocorrer com parciais descontínuas,
+como será visto no Exercício~\ref{ex:naoc1}.
+
+\subsection{O diferencial de uma função escalar}
+\label{subsec:escalar}
+
+Quando \(m=1\), o diferencial \(Df(a)\) é um funcional linear e sua
+jacobiana é uma matriz linha. O \emph{gradiente} \(\nabla f(a)\) é o
+vetor coluna, em coordenadas canônicas, cujas entradas são
+\(\partial_1 f(a),\ldots,\partial_n f(a)\). Assim,
+\be
+  \label{eq:grad}
+  Df(a)[h]=\langle\nabla f(a),h\rangle
+          =\sum_{j=1}^n h_j\partial_j f(a).
+\ee
+Em \eqref{eq:grad}, o produto interno euclidiano é o que permite associar
+um vetor ao funcional. A matriz linha que representa \(Df(a)\) é
+\(\nabla f(a)^{\mathsf T}\). Para \(h\) unitário, a desigualdade de
+Cauchy--Schwarz fornece
+\(D_h f(a)\le\norma{\nabla f(a)}\). Quando o gradiente é não nulo,
+o máximo ocorre em \(h=\nabla f(a)/\norma{\nabla f(a)}\).
+
+Se as parciais de uma função escalar \(f\) existem em \(a\), então
+\(f\) é diferenciável em \(a\) se, e somente se, vale a condição
+\be
+  \label{eq:criterio-escalar}
+  \lim_{\substack{h\to0\\h\ne0}}
+  \frac{\left|f(a+h)-f(a)-\sum_{j=1}^n h_j\partial_j f(a)\right|}
+       {\norma{h}}
+  =0.
+\ee
+Pela Proposição~\ref{prop:unicidade}, se \(f\) é diferenciável, suas
+parciais determinam a matriz de \(Df(a)\). Na direção recíproca, se o
+limite em \eqref{eq:criterio-escalar} vale, a soma define a transformação
+linear exigida em \eqref{eq:frechet}.
+
+\section{Exemplos resolvidos}
+\label{sec:exemplos}
+
+Nos exemplos seguintes, as parciais são contínuas nos respectivos
+domínios. O Teorema~\ref{thm:criterio} permite, assim, interpretar cada
+jacobiana como a representação do diferencial.
+
+\begin{exemplo}[Três saídas e duas entradas]
+A aplicação \(f\colon\R^2\to\R^3\) dada por
+\(f(x,y)=(x^2,x^3y,x^4y^2)\) tem jacobiana
+\be
+  \label{eq:polinomio}
+  J_f(x,y)=
+  \begin{pmatrix}
+    2x & 0\\
+    3x^2y & x^3\\
+    4x^3y^2 & 2x^4y
+  \end{pmatrix}.
+\ee
+A entrada \(3x^2y\) decorre da derivação de \(x^3y\) em relação a \(x\),
+com \(y\) fixo. No ponto \((1,1)\), a matriz em \eqref{eq:polinomio} dá
+\(Df(1,1)[(u,v)]=(2u,3u+v,4u+2v)\). Se apenas \(y\) variar, tomamos
+\(u=0\) e obtemos a segunda coluna multiplicada por \(v\).
+\end{exemplo}
+
+\begin{exemplo}[Uma jacobiana quadrada]
+Para \(f(x,y)=(y+e^{x+y},\,xy^2)\), de \(\R^2\) em \(\R^2\),
+\be
+  \label{eq:quadrada}
+  J_f(x,y)=
+  \begin{pmatrix}
+    e^{x+y} & 1+e^{x+y}\\
+    y^2 & 2xy
+  \end{pmatrix}.
+\ee
+A primeira linha de \eqref{eq:quadrada} reúne as derivadas de
+\(y+e^{x+y}\). Na segunda entrada, o \(1\) vem de
+\(\partial y/\partial y=1\). Na primeira, \(\partial y/\partial x=0\),
+de modo que resta \(e^{x+y}\).
+\end{exemplo}
+
+\begin{exemplo}[Uma função escalar com três entradas]
+Para \(f(x,y,z)=xe^y\), de \(\R^3\) em \(\R\), obtemos
+\be
+  \label{eq:escalar-tres}
+  J_f(x,y,z)=\begin{pmatrix}e^y & xe^y & 0\end{pmatrix},
+  \qquad Df(x,y,z)[(u,v,w)]=e^y(u+xv).
+\ee
+A terceira entrada de \eqref{eq:escalar-tres} é zero porque a função
+é constante quando se varia apenas \(z\). O gradiente é a transposta
+dessa matriz linha, conforme \eqref{eq:grad}.
+\end{exemplo}
+
+\begin{exemplo}[Duas saídas e três entradas]
+Para \(f(x,y,z)=(ze^x,\,ye^z)\), de \(\R^3\) em \(\R^2\),
+\be
+  \label{eq:retangular}
+  J_f(x,y,z)=
+  \begin{pmatrix}
+    ze^x & 0 & e^x\\
+    0 & e^z & ye^z
+  \end{pmatrix}.
+\ee
+A terceira coluna de \eqref{eq:retangular} mostra que variar \(z\)
+pode afetar os dois componentes. Variações de \(x\) afetam o primeiro,
+e variações de \(y\) afetam o segundo.
+\end{exemplo}
+
+\begin{exemplo}[Uma composição escalar]
+Para \(f(x,y)=e^{xy}+\sen(xy)\), de \(\R^2\) em \(\R\), a regra da
+cadeia em uma variável aplicada a cada parcial dá
+\be
+  \label{eq:composta}
+  \nabla f(x,y)=\bigl(e^{xy}+\cos(xy)\bigr)
+  \begin{pmatrix} y\\ x\end{pmatrix}.
+\ee
+O fator comum em \eqref{eq:composta} é a derivada da função
+\(s\mapsto e^s+\sen s\) em \(s=xy\). O vetor coluna contém as
+derivadas da função interna \(s=xy\).
+\end{exemplo}
+
+\begin{exemplo}[O caso de uma variável]
+A função \(f(x)=\tan x\) é definida em
+\(U=\R\setminus\{\pi/2+k\pi:k\in\mathbb{Z}\}\). Para \(x\in U\),
+\be
+  \label{eq:tangente}
+  f'(x)=\sec^2x,\qquad Df(x)[h]=\sec^2x\,h,\qquad
+  J_f(x)=\begin{pmatrix}\sec^2x\end{pmatrix}.
+\ee
+Em uma dimensão, um único número determina a transformação linear em
+\eqref{eq:tangente}, cuja matriz tem dimensão \(1\times1\).
+\end{exemplo}
+
+\begin{exemplo}[Dependência do produto \(xy\)]
+Para \(f(x,y)=(\sen(xy),\,xy)\), de \(\R^2\) em \(\R^2\),
+\be
+  \label{eq:sinxy}
+  J_f(x,y)=
+  \begin{pmatrix}
+    y\cos(xy) & x\cos(xy)\\
+    y & x
+  \end{pmatrix}.
+\ee
+A primeira linha em \eqref{eq:sinxy} é \(\cos(xy)\) vezes a segunda.
+A matriz tem posto \(1\) fora da origem e posto \(0\) na origem.
+Essa dependência reflete a fatoração
+\(f(x,y)=(\sen s,s)\) com \(s=xy\).
+\end{exemplo}
+
+\section{Operadores diferenciais de primeira ordem}
+\label{sec:operadores}
+
+O diferencial é a informação linear de primeira ordem de um campo. Para
+uma função escalar, o gradiente representa essa informação por meio do
+produto interno, como em \eqref{eq:grad}. Para um campo vetorial no
+espaço ambiente, o traço da jacobiana dá o divergente e a parte
+antissimétrica determina o rotacional em dimensão três. As definições
+usuais de divergente e rotacional e sua interpretação no cálculo
+vetorial são apresentadas em Strang e Herman \cite[Seção~6.5]{strang}.
+
+\subsection{O operador derivação e o campo de diferenciais}
+\label{subsec:operador}
+
+O operador \(D\) associa a uma função diferenciável o campo de seus
+diferenciais e satisfaz \(D(\alpha f+\beta g)=\alpha Df+\beta Dg\)
+para funções diferenciáveis de mesmo domínio e contradomínio e escalares
+\(\alpha,\beta\in\R\). Fixados \(f\) e \(x\), \(Df(x)\) é linear no
+incremento \(h\). A primeira linearidade se refere às funções, e a
+segunda, aos deslocamentos. Em funções escalares,
+\(f\mapsto\norma{\nabla f}^2\) é um operador de primeira ordem não linear,
+pois substituir \(f\) por \(\alpha f\) multiplica o resultado por
+\(\alpha^2\).
+
+\subsection{Divergente e parte antissimétrica}
+\label{subsec:divergente}
+
+Seja \(F\colon U\subset\R^n\to\R^n\) um campo de classe \(C^1\).
+Há agora \(n\) componentes de saída e \(n\) coordenadas de entrada,
+de modo que \(J_F\) é quadrada. Em cada ponto, decompomos
+\be
+  \label{eq:decomposicao}
+  J_F=S+\Omega,\qquad
+  S=\tfrac12(J_F+J_F^{\mathsf T}),\qquad
+  \Omega=\tfrac12(J_F-J_F^{\mathsf T}).
+\ee
+A matriz \(S\) é simétrica, e \(\Omega\) é antissimétrica. Para qualquer
+vetor \(h\), \(\langle h,\Omega h\rangle=0\), pois esse escalar é igual
+ao seu transposto, que troca seu sinal. Portanto, \(\Omega h\) é
+ortogonal a \(h\).
+
+O divergente de \(F\), também escrito \(\nabla\cdot F\), é o
+campo escalar
+\be
+  \label{eq:div}
+  \Div F=\sum_{i=1}^n \partial_i F_i
+  =\tr(J_F)=\tr(S).
+\ee
+A última igualdade em \eqref{eq:div} vale porque a diagonal de
+\(\Omega\) é nula. O divergente é linear como operador
+\(F\mapsto\Div F\). Para um campo \(F\) fixado, o resultado
+\(x\mapsto\Div F(x)\) é uma função escalar, que pode depender de \(x\)
+de modo não linear.
+
+Para interpretar \eqref{eq:div} no plano, considere a deformação
+\(x\mapsto x+tF(x)\) perto de um ponto \(p\). Sua parte linear tem matriz
+\(I+tA\), em que \(I\) é a matriz identidade e
+\(A=J_F(p)=\begin{pmatrix}a&b\\c&d\end{pmatrix}\). O determinante vale
+\be
+  \label{eq:area-determinante}
+  \det(I+tA)
+  =(1+ta)(1+td)-t^2bc
+  =1+t(a+d)+t^2(ad-bc).
+\ee
+Para \(t\) próximo de zero, o determinante em
+\eqref{eq:area-determinante} é positivo e dá a área do paralelogramo
+que é a imagem do quadrado unitário por \(I+tA\). A taxa de variação
+dessa área em \(t=0\) é \(a+d=\tr(A)=\Div F(p)\).
+
+Em três dimensões, a expansão correspondente para o fator de volume
+em um ponto \(p\) é
+\be
+  \label{eq:volume}
+  \det\bigl(I+tJ_F(p)\bigr)
+  =1+t\,\tr\bigl(J_F(p)\bigr)+O(t^2).
+\ee
+Em \eqref{eq:volume}, \(O(t^2)\) indica um termo cujo módulo é limitado
+por uma constante vezes \(t^2\) perto de zero.
+
+\subsection{Rotacional em três dimensões}
+
+Em \(\R^3\), adotamos a orientação da base canônica e escrevemos
+\(F=(F_1,F_2,F_3)\). O rotacional, também denotado por
+\(\nabla\times F\), é o campo vetorial
+\be
+  \label{eq:rot}
+  \Rot F=
+  \begin{pmatrix}
+    \partial_2 F_3-\partial_3 F_2\\
+    \partial_3 F_1-\partial_1 F_3\\
+    \partial_1 F_2-\partial_2 F_1
+  \end{pmatrix}.
+\ee
+Para enunciar a relação com \(\Omega\), dado \(w\in\R^3\) denotamos por
+\([w]_\times\) a matriz canônica da aplicação \(h\mapsto w\times h\).
+Escrevendo \(c=(c_1,c_2,c_3)=\Rot F\) e usando a convenção de índices
+em \eqref{eq:jacobiana}, temos
+\be
+  \label{eq:rot-mat}
+  J_F-J_F^{\mathsf T}=
+  \begin{pmatrix}
+    0 & -c_3 & c_2\\
+    c_3 & 0 & -c_1\\
+    -c_2 & c_1 & 0
+  \end{pmatrix}
+  =[c]_\times,
+  \qquad
+  \Omega h=\tfrac12(\Rot F)\times h.
+\ee
+Em uma rotação rígida descrita pelo campo de velocidades
+\(v(x)=\omega\times x\), o vetor \(\omega\) é constante e representa a
+velocidade angular. A jacobiana é \([\omega]_\times\), e
+\eqref{eq:rot-mat} dá \(\Rot v=2\omega\). Para \(\omega=(0,0,1)\),
+temos \(v(x,y,z)=(-y,x,0)\) e \eqref{eq:rot} dá \(\Rot v=(0,0,2)\).
+Assim, em um campo de velocidades \(F\), a parte antissimétrica da
+aproximação linear descreve uma rotação local com vetor de velocidade
+angular \(\tfrac12\Rot F\). Isso explica o fator \(1/2\) em
+\eqref{eq:rot-mat}.
+
+A matriz antissimétrica \(n\times n\) de \eqref{eq:decomposicao} tem
+\(n(n-1)/2\) entradas independentes. Para \(n\ge1\), esse número é
+igual a \(n\) apenas quando \(n=3\). É em três dimensões que o produto
+vetorial identifica todas as matrizes antissimétricas com vetores,
+como na relação \eqref{eq:rot-mat}.
+
+\begin{exemplo}[Expansão e rotação de um campo linear]
+Para \(F(x,y,z)=(x-y,\,x+y,\,2z)\), as equações
+\eqref{eq:decomposicao}, \eqref{eq:div} e \eqref{eq:rot} dão
+\begin{align}
+  J_F &=
+  \begin{pmatrix}
+    1&-1&0\\
+    1& 1&0\\
+    0& 0&2
+  \end{pmatrix},
+  &
+  S&=
+  \begin{pmatrix}
+    1&0&0\\
+    0&1&0\\
+    0&0&2
+  \end{pmatrix}, \label{eq:campo-mat}\\
+  \Div F&=4, &
+  \Rot F&=(0,0,2). \label{eq:campo-ops}
+\end{align}
+O divergente em \eqref{eq:campo-ops} é a soma da diagonal de \(J_F\)
+em \eqref{eq:campo-mat}. Para \(h=(h_1,h_2,h_3)\), a parte antissimétrica
+satisfaz \(\Omega h=(-h_2,h_1,0)=(0,0,1)\times h\). Essa parte gera
+uma rotação em torno do eixo \(z\) com velocidade angular \(1\), de
+modo que \eqref{eq:rot-mat} dá \(\Rot F=(0,0,2)\).
+\end{exemplo}
+
+\section{Exercícios de fixação}
+
+Os exercícios retomam três pontos da nota. O primeiro pede a leitura da
+jacobiana como transformação linear, o segundo testa a recíproca do
+critério das parciais contínuas e o terceiro usa a parte antissimétrica
+da jacobiana para interpretar o rotacional.
+
+\begin{enumerate}
+  \item Calcule \(J_f(1,0)\) para \(f(x,y)=(y+e^{x+y},xy^2)\).
+  Determine \(Df(1,0)[(2,-1)]\) e escreva a aproximação afim em \((1,0)\).
+
+  \item \label{ex:naoc1}
+  Defina \(q(0)=0\) e \(q(x)=x^2\sen(1/x)\) para \(x\ne0\).
+  Mostre que \(q\) é diferenciável na origem e que \(q'\) é
+  descontínua nesse ponto.
+
+  \item Para \(G(x,y,z)=(-2y,2x,3z)\), calcule \(\Div G\), \(\Rot G\)
+  e a aplicação \(\Omega h\) associada a \(J_G\). Compare o resultado
+  com \eqref{eq:rot-mat}.
+\end{enumerate}
+
+\subsection*{Respostas comentadas}
+
+\noindent\textbf{1.}
+A avaliação de \eqref{eq:quadrada} em \((1,0)\) dá
+\(J_f(1,0)=\begin{pmatrix}e&1+e\\0&0\end{pmatrix}\).
+Logo, \(Df(1,0)[(2,-1)]=(e-1,0)\).
+Como \(f(1,0)=(e,0)\), a aproximação afim em coordenadas \((x,y)\) é
+\((e+e(x-1)+(1+e)y,\,0)\).
+
+\noindent\textbf{2.}
+O quociente \(q(h)/h=h\sen(1/h)\) tende a zero, logo \(q'(0)=0\).
+Fora da origem, \(q'(x)=2x\sen(1/x)-\cos(1/x)\).
+A sequência \(x_k=1/(2\pi k)\), \(k\ge1\), tende a zero e satisfaz
+\(q'(x_k)=-1\), o que prova a descontinuidade. No caso \(n=m=1\),
+este exemplo mostra que a recíproca do Teorema~\ref{thm:criterio}
+é falsa.
+
+\noindent\textbf{3.}
+O único termo diagonal não nulo de \(J_G\) é \(3\), portanto
+\(\Div G=3\). A diferença \(\partial_1G_2-\partial_2G_1=2-(-2)=4\)
+dá a terceira componente do rotacional, e as duas primeiras são nulas.
+A parte antissimétrica produz \(\Omega h=(-2h_2,2h_1,0)=(0,0,2)\times h\).
+A rotação em torno do eixo \(z\) tem velocidade angular \(2\), o que
+confirma \(\Rot G=(0,0,4)\) por \eqref{eq:rot-mat}.
+
+\phantomsection
+\addcontentsline{toc}{section}{Referências}
+\begin{thebibliography}{9}
+\bibitem{lima}
+E.~L. Lima.
+\textit{Análise no Espaço \(\R^n\)}.
+3.\ ed. Rio de Janeiro, IMPA, 2025.
+\href{https://impa.br/books/analise-no-espaco-rn/}{Página da editora}.
+
+\bibitem{hubbard}
+J.~H. Hubbard e B.~B. Hubbard.
+\textit{Vector Calculus, Linear Algebra, and Differential Forms:
+A Unified Approach}.
+5.\ ed. Matrix Editions, 2015.
+\href{https://matrixeditions.com/5thUnifiedApproach.html}{Página da editora}.
+
+\bibitem{strang}
+G.~Strang e E.~J. Herman.
+\textit{Calculus, Volume 3}.
+Houston, OpenStax, 2016.
+\href{https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl}
+{Seção 6.5, Divergence and Curl}.
+\end{thebibliography}
+
+\end{document}
