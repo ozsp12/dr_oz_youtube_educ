@@ -19,8 +19,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            [Teoria dos Números] Paridade, congruências e ternas pitagóricas
-          sparse-checkout-cone-mode: true
+            \[Teoria dos Números\] Paridade, congruências e ternas pitagóricas/*
+          sparse-checkout-cone-mode: false
 
       - name: Compilar PDF com pdfLaTeX
         uses: xu-cheng/latex-action@v4
