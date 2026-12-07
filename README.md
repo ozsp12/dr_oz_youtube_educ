@@ -30,9 +30,21 @@ Os materiais estão organizados em pastas temáticas, que podem reunir notas de 
 - [Séries telescópicas](%5BAn%C3%A1lise%5D%20S%C3%A9ries%20telesc%C3%B3picas/) — Exemplos ilustrados de cancelamento de termos em somas parciais.
 - [Somas de Riemann](%5BAn%C3%A1lise%5D%20Somas%20de%20Riemann/) — Notebook que ilustra a aproximação de integrais por somas de retângulos.
 
+### Análise de Dados
+
+- [Trilha rápida para analistas de dados](%5BAn%C3%A1lise%20de%20Dados%5D%20Trilha%20r%C3%A1pida%20para%20analistas%20de%20dados/) — Aula prática de pandas, SQL/DuckDB e DAX/Power BI, com notebook, dados sintéticos em CSV e Parquet e relatório PBIX.
+
+### Análise Exploratória
+
+- [Análise exploratória rápida](%5BAn%C3%A1lise%20Explorat%C3%B3ria%5D%20An%C3%A1lise%20explorat%C3%B3ria%20r%C3%A1pida/) — Notebook de precificação e elasticidade com dados sintéticos, gráficos exploratórios e ajustes lineares e quadráticos em Python.
+
 ### Divulgação Científica
 
 - [Notas do vídeo sobre o doutorado](%5BDivulga%C3%A7%C3%A3o%20Cient%C3%ADfica%5D%20Notas%20do%20v%C3%ADdeo%20sobre%20o%20doutorado/) — Nota que acompanha o relato sobre a trajetória no doutorado e explora exemplos de simetrias de Lie e equações diferenciais.
+
+### Estática
+
+- [O problema de polias que engana quase todos](%5BEst%C3%A1tica%5D%20O%20problema%20de%20polias%20que%20engana%20quase%20todos/) — Sequência de seis lâminas ilustradas para análise de um problema de estática envolvendo polias.
 
 ### Estatística Não Paramétrica
 
@@ -52,6 +64,10 @@ Os materiais estão organizados em pastas temáticas, que podem reunir notas de 
 - [Seções cônicas](%5BGeometria%5D%20Se%C3%A7%C3%B5es%20c%C3%B4nicas/) — Ilustrações de curvas obtidas pela interseção de um plano com um cone.
 - [Volume de um segmento esférico](%5BGeometria%5D%20Volume%20de%20um%20segmento%20esf%C3%A9rico/) — Esquemas para o estudo do volume de um segmento esférico.
 
+### Hidrostática
+
+- [Cinco esferas](%5BHidrost%C3%A1tica%5D%20Cinco%20esferas/) — Materiais visuais e recursos para vídeo sobre o problema das cinco esferas, organizados em formatos horizontal e vertical.
+
 ### Matemática Aplicada
 
 - [Golden Ratio and Phyllotaxis with Python](%5BMatem%C3%A1tica%20Aplicada%5D%20Golden%20Ratio%20and%20Phyllotaxis%20with%20Python/) — Notebook em Python sobre a razão áurea e a distribuição de folhas em espiral.
@@ -67,10 +83,31 @@ Os materiais estão organizados em pastas temáticas, que podem reunir notas de 
 ### Mecânica Clássica
 
 - [Bloco deslizando sobre uma cunha](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20Bloco%20deslizando%20sobre%20uma%20cunha/) — Material sobre a dinâmica de um bloco que desliza sobre uma cunha.
+- [Experimento sobre a densidade da água](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20Experimento%20sobre%20a%20densidade%20da%20%C3%A1gua/) — Artigo em PDF sobre um experimento físico de determinação da densidade da água.
+- [ITA 2027 – Questão 20](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20ITA%202027%20%E2%80%93%20Quest%C3%A3o%2020/) — Sete lâminas e imagem de capa sobre inversão térmica e propagação do som, referentes à questão 20 do ITA 2027.
+- [Máquina de Atwood e o teorema de Pitágoras](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20M%C3%A1quina%20de%20Atwood%20e%20o%20teorema%20de%20Pit%C3%A1goras/) — Materiais de narração em português e inglês sobre a máquina de Atwood e sua relação com o teorema de Pitágoras.
+- [Momento angular em uma cadeira giratória](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20Momento%20angular%20em%20uma%20cadeira%20girat%C3%B3ria/) — Recursos audiovisuais em formatos vertical e horizontal para ilustrar o momento angular de um sistema em cadeira giratória.
+- [OBF 2001 – Questão 08](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20OBF%202001%20%E2%80%93%20Quest%C3%A3o%2008/) — Enunciado, resolução em PDF, miniatura e lâminas em diferentes formatos para a questão 08 da OBF 2001.
+- [Osciladores acoplados e o método de Cardano](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20Osciladores%20acoplados%20e%20o%20m%C3%A9todo%20de%20Cardano/) — Lâminas, narração e referências para uma aula sobre osciladores acoplados e a aplicação do método de Cardano.
+- [Paradoxo das moedas e a roda de Aristóteles](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20Paradoxo%20das%20moedas%20e%20a%20roda%20de%20Arist%C3%B3teles/) — Animação GIF e imagem de apoio sobre o paradoxo da rotação de moedas e sua conexão com a roda de Aristóteles.
+- [Pêndulo duplo como sistema dinâmico](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20P%C3%AAndulo%20duplo%20como%20sistema%20din%C3%A2mico/) — Notebook com equações de Euler–Lagrange, integração numérica e animações do pêndulo duplo e de sua sensibilidade às condições iniciais.
+- [Tempo de voo de um salto de 1 s](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20Tempo%20de%20voo%20de%20um%20salto%20de%201%20s/) — Apostila, slides, roteiro de narração e textos de divulgação sobre o tempo de voo de um salto vertical de um segundo.
+- [Volta vertical](%5BMec%C3%A2nica%20Cl%C3%A1ssica%5D%20Volta%20vertical/) — Demonstração em vídeo MP4 do movimento de volta vertical em mecânica clássica.
 
 ### Mecânica Quântica
 
+- [Equação de Dirac](%5BMec%C3%A2nica%20Qu%C3%A2ntica%5D%20Equa%C3%A7%C3%A3o%20de%20Dirac/) — Nota de aula sobre a equação de Dirac, disponibilizada em PDF e código-fonte LaTeX.
+- [Equação de Klein–Gordon](%5BMec%C3%A2nica%20Qu%C3%A2ntica%5D%20Equa%C3%A7%C3%A3o%20de%20Klein%E2%80%93Gordon/) — Lâminas didáticas sobre a equação de Klein–Gordon, organizadas para formatos 1:1, 16:9 e 9:16.
 - [Tunelamento em um potencial degrau](%5BMec%C3%A2nica%20Qu%C3%A2ntica%5D%20Tunelamento%20em%20um%20potencial%20degrau/) — Simulações da interação de um pacote de ondas gaussiano com um potencial degrau.
+- [Wave Packet at a Step Potential](%5BMec%C3%A2nica%20Qu%C3%A2ntica%5D%20Wave%20Packet%20at%20a%20Step%20Potential/) — Notebook de simulação de um pacote de ondas gaussiano em um potencial degrau, com animações GIF e vídeos MP4.
+
+### Probabilidade
+
+- [Combinatória](%5BProbabilidade%5D%20Combinat%C3%B3ria/) — Recursos visuais para vídeo curto vertical (9:16) dedicado a problemas de combinatória.
+
+### Python
+
+- [Álgebra simbólica com SymPy](%5BPython%5D%20%C3%81lgebra%20simb%C3%B3lica%20com%20SymPy/) — Notebook introdutório de computação algébrica e manipulação simbólica com a biblioteca SymPy.
 
 ### Relatividade Geral
 
@@ -82,10 +119,14 @@ Os materiais estão organizados em pastas temáticas, que podem reunir notas de 
 
 ### Teoria dos Números
 
-- [Tipos de números — number_types](number_types/) — Código Python, animações e imagens de 34 classes de números inteiros de 1 a 100, com exemplos de uso e referências.
 - [Constante de Kaprekar](%5BTeoria%20dos%20N%C3%BAmeros%5D%20Constante%20de%20Kaprekar/) — Apresentação do algoritmo que conduz à constante 6174 nos casos não triviais de quatro algarismos.
 - [Demonstração de paridade – p, q e pq](%5BTeoria%20dos%20N%C3%BAmeros%5D%20Demonstra%C3%A7%C3%A3o%20de%20paridade%20%E2%80%93%20p%2C%20q%20e%20pq/) — Resolução de uma questão de paridade envolvendo p, q e o produto pq.
 - [Paridade, congruências e ternas pitagóricas](%5BTeoria%20dos%20N%C3%BAmeros%5D%20Paridade%2C%20congru%C3%AAncias%20e%20ternas%20pitag%C3%B3ricas/) — Nota de aula com demonstrações de paridade, classificação de ternas pitagóricas, método das cordas e exercícios resolvidos.
+- [Tipos de números com Python](%5BNumber%20Theory%5D%20Number%20Types%20using%20Python/) — Script Python que visualiza 34 classes de números inteiros de 1 a 100, com imagens, animações e testes automatizados.
+
+### Visualização de Dados
+
+- [Dados longitudinais](%5BVisualiza%C3%A7%C3%A3o%20de%20Dados%5D%20Dados%20longitudinais/) — Notebooks, planilhas, apresentações e roteiro sobre visualização de dados longitudinais e séries temporais, incluindo gráficos animados.
 
 ## Autor
 
