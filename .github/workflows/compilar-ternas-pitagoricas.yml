@@ -1,0 +1,42 @@
+name: Compilar nota sobre ternas pitagóricas
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/nota_ternas_pitagoricas_v4_revisada.tex'
+      - '.github/workflows/compilar-ternas-pitagoricas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Buscar somente os arquivos da nota
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            [Teoria dos Números] Paridade, congruências e ternas pitagóricas
+          sparse-checkout-cone-mode: true
+
+      - name: Compilar PDF com pdfLaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: nota_ternas_pitagoricas_v4_revisada.tex
+          working_directory: '[Teoria dos Números] Paridade, congruências e ternas pitagóricas'
+
+      - name: Versionar o PDF compilado
+        shell: bash
+        run: |
+          PDF='[Teoria dos Números] Paridade, congruências e ternas pitagóricas/nota_ternas_pitagoricas_v4_revisada.pdf'
+          test -s "$PDF"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$PDF"
+          if ! git diff --cached --quiet; then
+            git commit -m 'docs: compilar PDF da nota de ternas pitagóricas'
+            git push
+          fi

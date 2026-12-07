@@ -1,0 +1,750 @@
+\documentclass[11pt,a4paper]{article}
+
+% ------------------------------------------------------------------
+% Codificação, idioma e tipografia padrão do LaTeX (Latin Modern)
+% ------------------------------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[brazilian]{babel}
+\usepackage{microtype}
+
+\usepackage[a4paper,top=2.8cm,bottom=2.8cm,left=2.7cm,right=2.7cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[hyphens]{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=azulnota,
+  pdftitle={Paridade, congruências e ternas pitagóricas},
+  pdfauthor={Osvaldo L. Santos-Pereira},
+  pdfsubject={Nota de aula de teoria dos números},
+  pdfkeywords={teoria dos números; aritmética modular; congruências; ternas pitagóricas primitivas; parametrização de Euclides; método das cordas; equações diofantinas}]{hyperref}
+
+\definecolor{azulnota}{RGB}{31,78,140}
+\definecolor{cinzalinha}{RGB}{243,245,248}
+
+% ------------------------------------------------------------------
+% Cabeçalho e rodapé
+% ------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Paridade, congruências e ternas pitagóricas}
+\fancyhead[R]{\small Nota de aula}
+\fancyfoot[L]{\small Osvaldo L. Santos-Pereira}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\small Osvaldo L. Santos-Pereira}\fancyfoot[R]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.8em}{}
+
+\addto\captionsbrazilian{%
+  \renewcommand{\refname}{Referências bibliográficas}%
+  \renewcommand{\contentsname}{Sumário}%
+  \renewcommand{\figurename}{Figura}}
+\captionsetup{font=small,labelfont=bf,labelsep=colon}
+
+% ------------------------------------------------------------------
+% Ambientes
+% ------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{proposicao}[teorema]{Proposição}
+\newtheorem{corolario}[teorema]{Corolário}
+\theoremstyle{definition}
+\newtheorem{definicao}[teorema]{Definição}
+\newtheorem{exemplo}[teorema]{Exemplo}
+\newtheorem{exercicio}[teorema]{Exercício}
+\theoremstyle{remark}
+\newtheorem{observacao}[teorema]{Observação}
+\newtheorem*{dica}{Dica}
+
+\DeclareMathOperator{\mdc}{mdc}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+
+% ------------------------------------------------------------------
+% Folha de rosto
+% ------------------------------------------------------------------
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries Paridade, congruências e ternas pitagóricas\par}
+  \vspace{0.5em}
+  {\large Do problema dos quadrados ímpares à classificação\\ das ternas pitagóricas primitivas\par}
+  \vspace{1.2em}
+  {\large Osvaldo L. Santos-Pereira\par}
+  \vspace{0.3em}
+  {\small ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}\quad$|$\quad
+   \href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\par}
+  \vspace{0.6em}
+  {\small 6 de dezembro de 2026 --- versão final\par}
+\end{center}
+
+\vspace{0.6em}
+\begin{abstract}
+\noindent Investigamos a impossibilidade de a soma dos quadrados de dois inteiros ímpares ser um quadrado perfeito. A demonstração elementar, baseada em congruências módulo~4, conduz ao estudo da equação pitagórica, dos critérios de divisibilidade e dos pontos racionais da circunferência unitária. Provamos que a parametrização de Euclides descreve todas as ternas pitagóricas primitivas, e somente elas, após fixar a ordem apropriada dos catetos. Examinamos a dependência lógica entre a classificação e o problema inicial e mostramos que o método das cordas fornece uma demonstração da classificação que não pressupõe o problema inicial. Desenvolvemos exemplos e apresentamos exercícios com dicas e soluções em apêndice. O texto destina-se ao ensino médio avançado e à graduação inicial.
+\end{abstract}
+
+\noindent\textbf{Palavras-chave:} teoria dos números; aritmética modular; congruências; ternas pitagóricas primitivas; parametrização de Euclides; método das cordas; equações diofantinas.
+
+\vspace{1.2em}
+\noindent{\large\bfseries Glossário de notação e conceitos}
+\vspace{0.4em}
+
+{\small
+\rowcolors{2}{cinzalinha}{white}
+\noindent\begin{tabular}{@{}p{0.30\textwidth}p{0.64\textwidth}@{}}
+\toprule
+\textbf{Notação ou termo} & \textbf{Significado}\\
+\midrule
+$\N$ e $\Z$ & Naturais (incluindo $0$) e inteiros.\\
+$\Q$ & Racionais: quocientes $p/q$, com $p,q\in\Z$, $q\neq 0$.\\
+$d\mid n$ & $n=dk$ para algum $k\in\Z$, com $d\neq 0$.\\
+$\mdc(a,b)$ & Máximo divisor comum de $a$ e $b$.\\
+Paridade & Classificação dos inteiros em pares e ímpares.\\
+$a\equiv b \pmod m$ & $m$ divide $a-b$; congruência módulo $m$.\\
+Resto de um quadrado & Resto obtido ao dividir $x^2$ por $m$.\\
+Quadrado perfeito & Inteiro da forma $x^2$ para algum $x\in\Z$.\\
+Terna pitagórica & $a,b,c\in\N$, positivos, com $a^2+b^2=c^2$.\\
+Terna primitiva & Terna pitagórica com $\mdc(a,b,c)=1$.\\
+Triângulo pitagórico & Triângulo retângulo cujos lados formam uma terna pitagórica.\\
+Equação diofantina & Equação investigada sob restrições de integralidade.\\
+\bottomrule
+\end{tabular}
+}
+
+\newpage
+\tableofcontents
+\newpage
+
+% ------------------------------------------------------------------
+\section{Introdução: o problema e seu contexto histórico}
+% ------------------------------------------------------------------
+
+A teoria dos números examina as propriedades aritméticas dos inteiros, em particular a divisibilidade, os números primos e a existência de soluções inteiras para equações polinomiais. O problema desta nota é simples de formular: a soma dos quadrados de dois números ímpares pode ser, ela própria, um quadrado? A resposta é negativa e não depende do tamanho dos números. O interesse matemático consiste em identificar a propriedade que exclui todas as possibilidades, em vez de verificar uma coleção finita de exemplos.
+
+As relações entre quadrados e triângulos retângulos antecedem a notação algébrica moderna. A tábua babilônica Plimpton~322 contém registros numéricos ligados a ternas pitagóricas. Sua finalidade original é objeto de interpretações históricas distintas: a leitura de Robson situa o documento em práticas escribais babilônicas, enquanto Mansfield e Wildberger propõem uma interpretação trigonométrica~\cite{robson2001,mansfield2017}. Qualquer que seja a finalidade, os números registrados correspondem a ternas pitagóricas.
+
+Na tradição grega, os \emph{Elementos} de Euclides fornecem uma apresentação dedutiva das propriedades geométricas. A Proposição~I.20 demonstra a desigualdade triangular e a Proposição~I.48 estabelece a recíproca do teorema de Pitágoras. Para a produção de números quadrados cuja soma também é quadrada, importa, de modo particular, o Lema~1 que precede a Proposição~X.29~\cite{heath1956}. O problema~II.8 da \emph{Arithmetica} de Diofanto trata da decomposição de um quadrado prescrito em soma de dois quadrados, admitindo soluções racionais~\cite{heath1910}. A distinção entre soluções inteiras e racionais será relevante para compreender a parametrização das ternas.
+
+Para demonstrar impossibilidades aritméticas, a ferramenta mais econômica é o uso de congruências. A sistematização dessa linguagem aparece nas \emph{Disquisitiones Arithmeticae}, publicadas por Gauss em 1801, com tradução inglesa de Arthur A. Clarke~\cite{gauss1966}. A ideia fundamental é examinar uma igualdade depois de substituir cada inteiro por seu resto na divisão por um módulo apropriado. Quando os restos possíveis são incompatíveis, a equação não possui solução inteira.
+
+A álgebra aparece em dois níveis. No primeiro, produtos notáveis e fatoração em primos transformam $c^2-a^2=b^2$ em restrições sobre fatores. No segundo, as classes de inteiros módulo $m$ constituem um sistema algébrico, denotado $\Z/m\Z$, no qual somas e produtos de classes são bem definidos. Não pressuporemos a teoria geral dos anéis: as regras necessárias serão deduzidas diretamente da divisibilidade. Para os fundamentos, seguiremos \emph{Aritmética}, de Hefez~\cite{hefez2022}, \emph{Introdução à Teoria dos Números}, de José Plínio de Oliveira Santos~\cite{santos2020}, e o tratamento de equações diofantinas de Martinez, Moreira, Saldanha e Tengan~\cite{martinez2010}.
+
+\begin{teorema}[Problema central]\label{teo:central}
+Se $a,b\in\Z$ são ímpares, não existe $c\in\Z$ para o qual
+\begin{equation}\label{eq:central}
+  a^2+b^2=c^2.
+\end{equation}
+\end{teorema}
+
+O teorema será demonstrado inicialmente por congruências módulo~$4$ e, em seguida, por uma expansão que evita a notação modular. Depois, mostraremos que a demonstração aritmética usual da classificação das ternas pitagóricas depende da mesma restrição de paridade, o que a impede de servir como prova independente do teorema. Por fim, o método das cordas fornecerá uma demonstração da classificação livre dessa dependência e, com ela, uma terceira prova do Teorema~\ref{teo:central}.
+
+\begin{observacao}[Fonte didática e exame de acesso]\label{obs:fonte}
+O problema foi motivado por um vídeo de divulgação matemática do perfil Igor Math~\cite{igormath2026}. O ingresso no Mestrado Profissional em Matemática em Rede Nacional (PROFMAT) é realizado pelo Exame Nacional de Acesso (ENA), de caráter nacional; o ENA~2026 foi aplicado em 1º de novembro de 2025, segundo seu caderno oficial de soluções~\cite{ena2026}. O problema não consta das trinta questões do gabarito oficial; portanto, não lhe atribuímos origem institucional.
+\end{observacao}
+
+% ------------------------------------------------------------------
+\section{Preliminares aritméticas}
+% ------------------------------------------------------------------
+
+As provas exigem apenas os naturais $\N=\{0,1,2,\dots\}$, os inteiros $\Z=\{\dots,-1,0,1,\dots\}$ e, na interpretação geométrica, os racionais $\Q=\{p/q: p,q\in\Z,\ q\neq0\}$. Vale $\N\subset\Z\subset\Q\subset\R$. Resolver uma equação em $\R$ ou em $\Q$ não equivale a resolvê-la em $\Z$; a restrição sobre o conjunto de soluções faz parte do problema.
+
+\subsection{Igualdades, divisibilidade e paridade}
+
+Uma proposição universal afirma que algo ocorre para todo elemento de determinado conjunto. Exemplos favoráveis não demonstram uma proposição universal, mas um único contraexemplo a refuta. Para demonstrar uma afirmação de inexistência, podemos supor a existência de uma solução e deduzir uma impossibilidade lógica: é a redução ao absurdo.
+
+\begin{definicao}
+Dados $d,n\in\Z$ e $d\neq0$, escrevemos $d\mid n$ quando existe $k\in\Z$ tal que $n=dk$. Um inteiro é \emph{par} se tem a forma $2k$ e \emph{ímpar} se tem a forma $2k+1$. Um \emph{quadrado perfeito} é um inteiro da forma $x^2$, $x\in\Z$.
+\end{definicao}
+
+A divisão com resto por $2$ garante que todo inteiro é par ou ímpar, sem sobreposição entre as classes. Além disso, as identidades
+\begin{equation}\label{eq:identidades}
+  (u+v)^2=u^2+2uv+v^2,\qquad u^2-v^2=(u-v)(u+v)
+\end{equation}
+permitem passar de relações aditivas a relações multiplicativas. A segunda identidade será utilizada na demonstração da parametrização de Euclides.
+
+\subsection{Primos, máximo divisor comum e fatoração}
+
+\begin{definicao}
+Um inteiro $p>1$ é \emph{primo} se seus únicos divisores positivos são $1$ e $p$. O máximo divisor comum de $a,b\in\Z$, não ambos nulos, é denotado por $\mdc(a,b)$. Se $\mdc(a,b)=1$, dizemos que $a$ e $b$ são \emph{primos entre si}. A notação $\mdc(a,b,c)$ tem sentido análogo.
+\end{definicao}
+
+O teorema fundamental da aritmética afirma que cada inteiro maior que $1$ se escreve, de maneira única a menos da ordem, como produto de primos. Seguem duas propriedades utilizadas sem teoria algébrica adicional: se $p$ é primo e $p\mid uv$, então $p\mid u$ ou $p\mid v$ (lema de Euclides); em particular, $p\mid u^2$ implica $p\mid u$. Um inteiro positivo é quadrado perfeito se, e somente se, todos os expoentes de sua fatoração prima são pares~\cite{hefez2022,santos2020}.
+
+\begin{lema}[Produto de fatores primos entre si]\label{lem:produto}
+Se $u,v$ são inteiros positivos, $\mdc(u,v)=1$ e $uv$ é quadrado perfeito, então $u$ e $v$ são quadrados perfeitos.
+\end{lema}
+
+\begin{proof}
+Cada primo que divide $uv$ aparece em apenas uma das fatorações de $u$ e $v$. Como os expoentes de $uv$ são pares, os expoentes em cada fator também são pares. Portanto, ambos são quadrados.
+\end{proof}
+
+% ------------------------------------------------------------------
+\section{Paridade, congruências e impossibilidades}
+% ------------------------------------------------------------------
+
+\begin{definicao}\label{def:congruencia}
+Para $m\in\Z$, $m\ge2$, dois inteiros $u$ e $v$ são \emph{congruentes módulo $m$} quando $m\mid(u-v)$; escrevemos $u\equiv v\pmod m$.
+\end{definicao}
+
+As congruências podem ser somadas e multiplicadas. Se $u\equiv v$ e $u'\equiv v'\pmod m$, então $m$ divide
+\[
+  (u+u')-(v+v')=(u-v)+(u'-v')\quad\text{e}\quad uu'-vv'=u\,(u'-v')+v'\,(u-v),
+\]
+pois divide cada parcela do lado direito. Logo $u+u'\equiv v+v'$ e $uu'\equiv vv'\pmod m$. Em particular, $u\equiv v$ implica $u^2\equiv v^2\pmod m$.
+
+\begin{lema}[Quadrados módulo 4]\label{lem:mod4}
+Todo quadrado inteiro é congruente a $0$ ou $1$ módulo $4$. Se $n$ é par, $n^2\equiv0\pmod4$; se $n$ é ímpar, $n^2\equiv1\pmod 4$.
+\end{lema}
+
+\begin{proof}
+Para $n=2k$, temos $n^2=4k^2\equiv0\pmod4$. Para $n=2k+1$, vale $n^2=4k(k+1)+1\equiv1\pmod4$.
+\end{proof}
+
+\begin{proof}[Demonstração do Teorema~\ref{teo:central}]
+Como $a$ e $b$ são ímpares, o Lema~\ref{lem:mod4} fornece $a^2\equiv b^2\equiv1\pmod4$. Portanto,
+\begin{equation}\label{eq:mod4}
+  a^2+b^2\equiv2\pmod4.
+\end{equation}
+Se existisse $c\in\Z$ com $a^2+b^2=c^2$, teríamos $c^2\equiv2\pmod4$, o que contradiz o lema.
+\end{proof}
+
+\subsection{Uma prova sem notação modular}
+
+Escreva $a=2r+1$ e $b=2s+1$. Se $a^2+b^2=c^2$, a soma de dois quadrados ímpares é par; logo $c^2$ é par e $c=2k$. Mas a expansão direta fornece
+\begin{align}
+  a^2+b^2&=4r(r+1)+4s(s+1)+2, \label{eq:expansao}\\
+  c^2&=4k^2. \label{eq:cpar}
+\end{align}
+Da igualdade seguiria $4\bigl[k^2-r(r+1)-s(s+1)\bigr]=2$, impossível porque o lado esquerdo é múltiplo de $4$. Esta é a mesma obstrução, expressa sem a linguagem de congruências.
+
+\subsection{Restos de quadrados módulo 8 e módulo 3}
+
+\begin{lema}[Quadrados módulo 8]\label{lem:mod8}
+Os restos possíveis de um quadrado inteiro módulo $8$ são $0$, $1$ e $4$. Todo quadrado de inteiro ímpar é congruente a $1$ módulo $8$.
+\end{lema}
+
+\begin{proof}
+Se $n=2k+1$, então $n^2=4k(k+1)+1$. Como $k(k+1)$ é par, $n^2\equiv1\pmod8$. Se $n=2k$, temos $n^2=4k^2$, com resto $0$ se $k$ é par e $4$ se $k$ é ímpar.
+\end{proof}
+
+Os restos de quadrados módulo $3$ são $0$ e $1$, pois $(3k)^2=9k^2$ e $(3k\pm1)^2=3(3k^2\pm2k)+1$. Estes cálculos serão utilizados na análise de divisibilidade de ternas pitagóricas. Usamos aqui a expressão \emph{restos de quadrados}; ela evita a ambiguidade terminológica da expressão \emph{resíduos quadráticos}, que em parte da literatura se restringe às classes invertíveis módulo $m$.
+
+\subsection{Inversos módulo um primo}
+
+Os resultados desta subseção só são usados no Exercício~\ref{ex:primos-hipotenusa}.
+
+\begin{lema}[Inverso módulo $p$]\label{lem:inverso}
+Seja $p$ primo e $a\in\Z$ com $p\nmid a$. Os produtos $a\cdot1,\ a\cdot2,\ \dots,\ a\cdot(p-1)$ têm restos não nulos e distintos módulo $p$; em particular, existe $a'\in\{1,\dots,p-1\}$ com $aa'\equiv1\pmod p$.
+\end{lema}
+
+\begin{proof}
+Pelo lema de Euclides, $p\nmid a\,i$ para $1\le i\le p-1$, de modo que nenhum resto é nulo. Se $a\,i\equiv a\,j$ com $1\le j<i\le p-1$, então $p\mid a(i-j)$ e, novamente pelo lema de Euclides, $p\mid(i-j)$, o que é impossível porque $0<i-j<p$. Os $p-1$ restos são, portanto, os números $1,\dots,p-1$ em alguma ordem, e um deles é $1$.
+\end{proof}
+
+\begin{proposicao}[Pequeno teorema de Fermat]\label{prop:fermat}
+Se $p$ é primo e $p\nmid u$, então $u^{p-1}\equiv1\pmod p$.
+\end{proposicao}
+
+\begin{proof}
+Pelo Lema~\ref{lem:inverso}, os restos de $u\cdot1,\dots,u\cdot(p-1)$ são os de $1,\dots,p-1$, permutados. Multiplicando as duas listas de congruências, obtemos $u^{p-1}(p-1)!\equiv(p-1)!\pmod p$. Cada fator $i\in\{1,\dots,p-1\}$ possui inverso pelo Lema~\ref{lem:inverso}; multiplicando pelos inversos, cancela-se $(p-1)!$ e resulta $u^{p-1}\equiv1\pmod p$.
+\end{proof}
+
+% ------------------------------------------------------------------
+\section{Geometria euclidiana e equação pitagórica}
+% ------------------------------------------------------------------
+
+Um triângulo é determinado por três pontos não colineares. Ele é acutângulo, retângulo ou obtusângulo conforme seus ângulos internos sejam todos agudos, um deles reto ou um deles obtuso. A Figura~\ref{fig:triangulos} apresenta os três tipos. No triângulo retângulo, adotamos a convenção geométrica de que $a$, $b$ e $c$ se opõem, respectivamente, aos vértices $A$, $B$ e $C$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[line width=0.8pt,line join=round,
+    vert/.style={font=\small},
+    rot/.style={font=\footnotesize}]
+  % Acutângulo
+  \begin{scope}[shift={(0,0)}]
+    \coordinate (A) at (0,0); \coordinate (B) at (3.0,0); \coordinate (C) at (1.35,2.1);
+    \draw[azulnota] (A)--(B)--(C)--cycle;
+    \node[vert,below left=1pt] at (A) {$A$};
+    \node[vert,below right=1pt] at (B) {$B$};
+    \node[vert,above=2pt] at (C) {$C$};
+    \node[rot] at (1.5,-0.65) {Acutângulo};
+  \end{scope}
+  % Retângulo (ângulo reto em C)
+  \begin{scope}[shift={(4.7,0)}]
+    \coordinate (C) at (0,0); \coordinate (B) at (3.0,0); \coordinate (A) at (0,2.1);
+    \draw[azulnota] (A)--(C)--(B)--cycle;
+    \draw[line width=0.5pt] (0.25,0)--(0.25,0.25)--(0,0.25);
+    \node[vert,below left=1pt] at (C) {$C$};
+    \node[vert,below right=1pt] at (B) {$B$};
+    \node[vert,above left=1pt] at (A) {$A$};
+    \node[vert,below=2pt] at ($(C)!0.5!(B)$) {$a$};
+    \node[vert,left=2pt] at ($(C)!0.5!(A)$) {$b$};
+    \node[vert,above right=1pt] at ($(A)!0.5!(B)$) {$c$};
+    \node[rot] at (1.5,-0.65) {Retângulo};
+  \end{scope}
+  % Obtusângulo
+  \begin{scope}[shift={(9.4,0)}]
+    \coordinate (A) at (0,0); \coordinate (B) at (3.0,0); \coordinate (C) at (0.75,0.95);
+    \draw[azulnota] (A)--(B)--(C)--cycle;
+    \node[vert,below left=1pt] at (A) {$A$};
+    \node[vert,below right=1pt] at (B) {$B$};
+    \node[vert,above=2pt] at (C) {$C$};
+    \node[rot] at (1.5,-0.65) {Obtusângulo};
+  \end{scope}
+\end{tikzpicture}
+\caption{Triângulos acutângulo, retângulo e obtusângulo. No retângulo, $a=BC$ e $b=AC$ são catetos e $c=AB$ é a hipotenusa, oposta ao ângulo reto no vértice $C$.}
+\label{fig:triangulos}
+\end{figure}
+
+\begin{teorema}[Desigualdade triangular; Euclides, I.20]\label{teo:desigualdade}
+Se $a,b,c>0$ são os comprimentos dos lados de um triângulo, então $a+b>c$, $a+c>b$ e $b+c>a$. De modo equivalente, $|a-b|<c<a+b$.
+\end{teorema}
+
+\begin{proof}[Demonstração geométrica, segundo Euclides]
+Considere um triângulo $ABC$. Prolongue $BA$ além de $A$ até $D$, com $AD=AC$, e una $D$ a $C$. No triângulo isósceles $ACD$, os ângulos em $D$ e $C$ são iguais. O ângulo $BCD$ é maior que $ACD$ e, portanto, maior que $BDC$. O lado oposto ao maior ângulo é maior: $BD>BC$. Como $BD=BA+AD=BA+AC$, resulta $BA+AC>BC$. Permutando os vértices, obtêm-se as outras desigualdades. Por fim, $a+c>b$ e $b+c>a$ equivalem a $c>b-a$ e $c>a-b$, logo $c>|a-b|$~\cite{heath1956}.
+\end{proof}
+
+\begin{observacao}
+Reciprocamente, três comprimentos positivos que satisfazem as três desigualdades formam um triângulo, como estabelece a construção de Euclides, Proposição~I.22~\cite{heath1956}. Para $a,b>0$ com $a^2+b^2=c^2$, a desigualdade $c<a+b$ resulta também de $c^2=a^2+b^2<(a+b)^2$.
+\end{observacao}
+
+\begin{teorema}[Recíproca do teorema de Pitágoras; Euclides, I.48]\label{teo:reciproca}
+Se um triângulo de lados positivos $a,b,c$ satisfaz $a^2+b^2=c^2$, então o ângulo oposto ao lado $c$ é reto.
+\end{teorema}
+
+\begin{proof}
+Construa um triângulo retângulo auxiliar cujos catetos medem $a$ e $b$. Pelo teorema de Pitágoras, sua hipotenusa mede $\sqrt{a^2+b^2}=c$. Os dois triângulos têm os três lados respectivamente iguais, portanto são congruentes pelo critério lado--lado--lado. O ângulo oposto ao lado $c$ do triângulo original também é reto~\cite{heath1956}.
+\end{proof}
+
+\begin{definicao}\label{def:terna}
+Uma \emph{terna pitagórica} é uma tripla $(a,b,c)$ de inteiros positivos com $a^2+b^2=c^2$. Ela é \emph{primitiva} quando $\mdc(a,b,c)=1$. Os números $a,b$ são os \emph{catetos} e $c$ é a \emph{hipotenusa}. Pelo Teorema~\ref{teo:reciproca}, toda terna pitagórica é o conjunto das medidas dos lados de um triângulo retângulo, chamado \emph{triângulo pitagórico}.
+\end{definicao}
+
+\begin{lema}[Redução a uma terna primitiva]\label{lem:reducao}
+Se $(a,b,c)$ é uma terna pitagórica e $d=\mdc(a,b,c)$, então $(a/d,b/d,c/d)$ é primitiva. Todo múltiplo inteiro positivo de uma terna primitiva também é pitagórico.
+\end{lema}
+
+\begin{proof}
+Dividindo $a^2+b^2=c^2$ por $d^2$, obtém-se a igualdade para os quocientes, e $\mdc(a/d,b/d,c/d)=\mdc(a,b,c)/d=1$. A recíproca segue da multiplicação da equação por $d^2$.
+\end{proof}
+
+% ------------------------------------------------------------------
+\section{Restrições de divisibilidade das ternas}
+% ------------------------------------------------------------------
+
+\begin{proposicao}[Paridade de uma terna primitiva]\label{prop:paridade}
+Em uma terna pitagórica primitiva, um cateto é ímpar, o outro é par e a hipotenusa é ímpar.
+\end{proposicao}
+
+\begin{proof}
+O Teorema~\ref{teo:central} exclui dois catetos ímpares. Se ambos fossem pares, $c^2$ seria múltiplo de $4$, logo $c$ também seria par, contrariando a primitividade. Assim, exatamente um cateto é par. Pelo Lema~\ref{lem:mod4}, $c^2\equiv0+1=1\pmod4$ e $c$ é ímpar.
+\end{proof}
+
+\begin{lema}[Lados dois a dois primos entre si]\label{lem:coprimos}
+Uma terna pitagórica é primitiva se, e somente se, $\mdc(a,b)=1$. Nesse caso, $\mdc(a,c)=\mdc(b,c)=1$.
+\end{lema}
+
+\begin{proof}
+Se $\mdc(a,b)=1$, evidentemente $\mdc(a,b,c)=1$. Na outra direção, seja a terna primitiva. Se um primo $p$ dividisse $a$ e $b$, então $p\mid c^2$ e, pelo lema de Euclides, $p\mid c$, contradição. O mesmo argumento, aplicado a $p\mid a,c$ (ou $p\mid b,c$), fornece $p\mid b^2=c^2-a^2$ e daí $p\mid b$ (ou, simetricamente, $p\mid a$). Logo, os três máximos divisores comuns são $1$. A demonstração não usa paridade.
+\end{proof}
+
+\begin{proposicao}[Um cateto é múltiplo de 4]\label{prop:mult4}
+Toda terna pitagórica possui ao menos um cateto divisível por $4$. Numa terna primitiva, esse cateto é o único cateto par.
+\end{proposicao}
+
+\begin{proof}
+Reduza a terna a uma primitiva pelo Lema~\ref{lem:reducao}. Denote por $a,c$ os lados ímpares e por $b$ o cateto par. O Lema~\ref{lem:mod8} dá $b^2=c^2-a^2\equiv0\pmod8$. Se $b$ fosse par e não divisível por $4$, teríamos $b=4k+2$ e $b^2\equiv4\pmod8$, uma contradição. Assim, $4\mid b$. A multiplicação pelo fator de escala preserva essa divisibilidade.
+\end{proof}
+
+\begin{proposicao}[Divisibilidade por 3 e por 5]\label{prop:3e5}
+Em toda terna pitagórica, algum cateto é múltiplo de $3$ e algum lado é múltiplo de $5$.
+\end{proposicao}
+
+\begin{proof}
+Módulo $3$, os restos de quadrados são $0$ e $1$. Se os dois catetos fossem não divisíveis por $3$, a soma de seus quadrados seria $2$ módulo $3$, impossível para $c^2$. Módulo $5$, os restos de quadrados não nulos são $1$ e $4$. Se nenhum lado fosse divisível por $5$, os restos possíveis para $a^2+b^2$ seriam $2$, $0$ e $3$, enquanto $c^2$ teria resto $1$ ou $4$, novamente impossível.
+\end{proof}
+
+\begin{corolario}\label{cor:60}
+Em toda terna pitagórica, $60\mid abc$.
+\end{corolario}
+
+\begin{proof}
+Pelas Proposições~\ref{prop:mult4} e~\ref{prop:3e5}, o produto $abc$ é divisível por $4$, $3$ e $5$, que são primos entre si dois a dois. Portanto, é divisível pelo produto $60$.
+\end{proof}
+
+% ------------------------------------------------------------------
+\section{Parametrização de Euclides e classificação}
+% ------------------------------------------------------------------
+
+A identidade
+\begin{equation}\label{eq:euclides}
+  (m^2-n^2)^2+(2mn)^2=(m^2+n^2)^2
+\end{equation}
+mostra que todo par de inteiros $m>n>0$ fornece uma terna pitagórica. Isso demonstra apenas a suficiência das fórmulas para produzir soluções; classificar todas as soluções requer uma prova de necessidade.
+
+\begin{teorema}[Parametrização de Euclides]\label{teo:euclides}
+Uma terna pitagórica positiva é primitiva se, e somente se, depois de eventual troca de seus catetos, admite a representação
+\begin{equation}\label{eq:param}
+  a=m^2-n^2,\qquad b=2mn,\qquad c=m^2+n^2,
+\end{equation}
+com $m,n\in\Z$, $m>n>0$, $\mdc(m,n)=1$ e $m,n$ de paridades opostas.
+\end{teorema}
+
+\begin{proof}
+\emph{Suficiência.} A identidade~\eqref{eq:euclides} prova que se trata de uma terna. Como $m,n$ têm paridades opostas, $a=m^2-n^2$ é ímpar. Se um primo ímpar $p$ dividisse ambos os catetos, de $p\mid2mn$ obteríamos $p\mid m$ ou $p\mid n$. A condição $p\mid(m^2-n^2)$ forçaria então a divisibilidade do outro parâmetro, contradizendo $\mdc(m,n)=1$. O primo $2$ não divide $a$. Logo $\mdc(a,b)=1$, e o Lema~\ref{lem:coprimos} dá a primitividade.
+
+\emph{Necessidade.} Tome uma terna primitiva $(a,b,c)$. Pela Proposição~\ref{prop:paridade}, podemos escolher $a,c$ ímpares e $b$ par. Fatorando a diferença de quadrados,
+\begin{equation}\label{eq:fatoracao}
+  b^2=(c+a)(c-a)=4\left(\frac{c+a}{2}\right)\left(\frac{c-a}{2}\right).
+\end{equation}
+Defina $u=(c+a)/2$ e $v=(c-a)/2$. Como $c>a>0$, ambos são inteiros positivos. Um divisor comum de $u$ e $v$ divide simultaneamente $u+v=c$ e $u-v=a$; assim, $\mdc(u,v)=1$, pelo Lema~\ref{lem:coprimos}. Da equação~\eqref{eq:fatoracao}, segue $uv=(b/2)^2$. O Lema~\ref{lem:produto} implica que $u=m^2$ e $v=n^2$ para inteiros positivos $m>n$. Consequentemente,
+\begin{equation}\label{eq:recuperacao}
+  c=m^2+n^2,\qquad a=m^2-n^2,\qquad b=2mn.
+\end{equation}
+A igualdade $\mdc(u,v)=1$ implica $\mdc(m,n)=1$. Como $c$ é ímpar, $m$ e $n$ têm paridades opostas.
+\end{proof}
+
+\begin{observacao}[Dependência lógica da demonstração]\label{obs:dependencia}
+A prova da necessidade usou a Proposição~\ref{prop:paridade}, que depende expressamente do Teorema~\ref{teo:central}. Essa demonstração da classificação não serve, portanto, como prova independente do teorema inicial. O argumento divulgado no vídeo (os catetos são $m^2-n^2$ e $2mn$, logo um deles é par) incorre nessa circularidade quando apoia a completude da parametrização na demonstração acima. A mesma dependência reaparece se a fatoração~\eqref{eq:fatoracao} for examinada caso a caso de paridade: o caso de dois catetos ímpares conduz de novo à obstrução módulo~$4$. A Seção~\ref{sec:cordas} mostra que o método das cordas fornece uma prova da completude que não usa o Teorema~\ref{teo:central}; com ela, o argumento do vídeo torna-se uma demonstração legítima, embora mais longa que a prova por congruências.
+\end{observacao}
+
+\begin{corolario}[Classificação completa e unicidade]\label{cor:classificacao}
+Seja $(a,b,c)$ uma terna pitagórica, $d=\mdc(a,b,c)$, com os catetos ordenados de modo que $a/d$ seja ímpar. Então existe uma única representação
+\begin{equation}\label{eq:param-geral}
+  a=d(m^2-n^2),\qquad b=2dmn,\qquad c=d(m^2+n^2),
+\end{equation}
+com $d,m,n$ inteiros positivos, $m>n$, $\mdc(m,n)=1$ e $m,n$ de paridades opostas. Reciprocamente, esses parâmetros sempre geram uma terna pitagórica.
+\end{corolario}
+
+\begin{proof}
+Pelo Lema~\ref{lem:reducao}, a divisão por $d$ fornece uma terna primitiva. Aplica-se o Teorema~\ref{teo:euclides}; a recíproca é dada pela identidade~\eqref{eq:euclides}. Para a unicidade, o fator $d$ de qualquer representação~\eqref{eq:param-geral} é o máximo divisor comum, pois a terna $(m^2-n^2,2mn,m^2+n^2)$ é primitiva pela suficiência no Teorema~\ref{teo:euclides}. Fixado $d$, recuperamos
+\begin{equation}\label{eq:unicidade}
+  m^2=\frac{c/d+a/d}{2},\qquad n^2=\frac{c/d-a/d}{2},
+\end{equation}
+e as raízes positivas de $m^2$ e $n^2$ determinam $m$ e $n$ sem ambiguidade.
+\end{proof}
+
+\begin{exemplo}[Produção de ternas]\label{ex:producao}
+A escolha $(m,n)=(2,1)$ produz $(3,4,5)$, enquanto $(m,n)=(3,2)$ produz $(5,12,13)$. Com $d=3$, a primeira gera $(9,12,15)$. Com $(m,n)=(4,3)$, obtemos $(7,24,25)$.
+\end{exemplo}
+
+\begin{exemplo}[Por que o fator de escala é indispensável]\label{ex:escala}
+A terna $(9,12,15)=3\,(3,4,5)$ não pode ser escrita como $(m^2-n^2,\,2mn,\,m^2+n^2)$ com nenhum par de inteiros $m>n>0$, pois isso exigiria $m^2+n^2=15$. A soma de dois quadrados inteiros nunca tem resto $3$ módulo $4$, enquanto $15\equiv3\pmod4$. Em contrapartida, a fórmula completa a produz com $d=3$, $m=2$ e $n=1$.
+\end{exemplo}
+
+% ------------------------------------------------------------------
+\section{Interpretação geométrica: retas e pontos racionais}\label{sec:cordas}
+% ------------------------------------------------------------------
+
+Uma segunda maneira de construir as fórmulas consiste em estudar a circunferência unitária $x^2+y^2=1$. Se $(a,b,c)$ é uma terna pitagórica, o ponto $P=(a/c,\,b/c)$ pertence à circunferência e tem coordenadas racionais. Inversamente, um ponto racional sobre ela fornece, após eliminar denominadores comuns, uma relação entre três quadrados inteiros.
+
+Considere o ponto fixo $E=(-1,0)$ e a reta de inclinação racional $t$ que passa por ele:
+\begin{equation}\label{eq:reta}
+  y=t\,(x+1),\qquad t\in\Q.
+\end{equation}
+Para todo $t$, a reta encontra a circunferência em $E$ e num segundo ponto $P$; esse ponto está no primeiro quadrante quando $0<t<1$. A Figura~\ref{fig:cordas} ilustra a construção.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.2,line join=round]
+  % eixos
+  \draw[-{Stealth[length=2.2mm]},gray!70,line width=0.5pt] (-1.55,0)--(1.6,0) node[right,black,font=\small] {$x$};
+  \draw[-{Stealth[length=2.2mm]},gray!70,line width=0.5pt] (0,-1.2)--(0,1.3) node[above,black,font=\small] {$y$};
+  % circunferência
+  \draw[azulnota,line width=0.9pt] (0,0) circle (1);
+  % reta y = (x+1)/2
+  \draw[red!70!black,line width=0.8pt] (-1.2,-0.1)--(1.45,1.225);
+  % pontos
+  \fill (-1,0) circle (0.9pt);
+  \fill (0.6,0.8) circle (0.9pt);
+  \fill (0,0) circle (0.6pt);
+  % rótulos
+  \node[font=\small,anchor=south east,inner sep=1.5pt] at (-1.04,0.04) {$E=(-1,0)$};
+  \node[font=\small,below right=1pt] at (0,0) {$O$};
+  \draw[gray,line width=0.4pt] (0.64,0.79)--(0.9,0.75);
+  \node[font=\small,anchor=west,inner sep=1.5pt] at (0.9,0.75) {$P=(x,y)$};
+  \node[font=\small,right=2pt,red!70!black] at (1.45,1.225) {$y=t\,(x+1)$};
+  \node[font=\small,azulnota,anchor=north west] at (0.78,-0.68) {$x^2+y^2=1$};
+\end{tikzpicture}
+\caption{Método das cordas: uma reta de inclinação racional passando por $E=(-1,0)$ determina outro ponto racional da circunferência unitária. O desenho utiliza $t=1/2$, que fornece $P=(3/5,\,4/5)$ e a terna $(3,4,5)$.}
+\label{fig:cordas}
+\end{figure}
+
+\begin{proposicao}[Parametrização racional da circunferência]\label{prop:racional}
+Para todo $t\in\Q$, o segundo ponto de interseção da reta~\eqref{eq:reta} com $x^2+y^2=1$, diferente de $(-1,0)$, tem coordenadas
+\begin{equation}\label{eq:racional}
+  x=\frac{1-t^2}{1+t^2},\qquad y=\frac{2t}{1+t^2}.
+\end{equation}
+Reciprocamente, todo ponto racional da circunferência, distinto de $(-1,0)$, é obtido com $t=y/(x+1)\in\Q$.
+\end{proposicao}
+
+\begin{proof}
+A substituição de $y=t(x+1)$ na equação da circunferência fornece $(1+t^2)x^2+2t^2x+t^2-1=0$. Uma raiz é $x=-1$; como o produto das raízes é $(t^2-1)/(1+t^2)$, a outra é $(1-t^2)/(1+t^2)$. Substituindo-a na equação da reta, resulta $y=2t/(1+t^2)$. Para a recíproca, basta observar que a reta que une $(-1,0)$ a um ponto racional $(x,y)$, com $x\neq-1$, tem inclinação racional $y/(x+1)$.
+\end{proof}
+
+Escrevendo $t=n/m$, com $m>n>0$, o par~\eqref{eq:racional} torna-se
+\begin{equation}\label{eq:racional-mn}
+  x=\frac{m^2-n^2}{m^2+n^2},\qquad y=\frac{2mn}{m^2+n^2}.
+\end{equation}
+A multiplicação pelo denominador produz a identidade pitagórica~\eqref{eq:euclides}. O teorema seguinte mostra que essa construção alcança todas as ternas primitivas, sem recorrer ao Teorema~\ref{teo:central} nem à Proposição~\ref{prop:paridade}.
+
+\begin{teorema}[Completude pelo método das cordas]\label{teo:cordas}
+Toda terna pitagórica primitiva $(a,b,c)$ admite, depois de eventual troca dos catetos, a representação~\eqref{eq:param} com $m>n>0$, $\mdc(m,n)=1$ e $m,n$ de paridades opostas. A demonstração usa apenas o lema de Euclides, o Lema~\ref{lem:coprimos} e a Proposição~\ref{prop:racional}.
+\end{teorema}
+
+\begin{proof}
+O ponto $P=(a/c,\,b/c)$ é racional e distinto de $(-1,0)$. Pela Proposição~\ref{prop:racional}, ele corresponde a
+\[
+  t=\frac{b/c}{a/c+1}=\frac{b}{a+c}.
+\]
+Como $c^2=a^2+b^2>b^2$, vale $b<c<a+c$, logo $0<t<1$. Escreva $t=n/m$ com $m>n>0$ e $\mdc(m,n)=1$. Então~\eqref{eq:racional-mn} fornece
+\begin{equation}\label{eq:fracoes}
+  \frac{a}{c}=\frac{m^2-n^2}{m^2+n^2},\qquad \frac{b}{c}=\frac{2mn}{m^2+n^2}.
+\end{equation}
+Pelo Lema~\ref{lem:coprimos}, cuja demonstração não usa paridade, $\mdc(a,c)=\mdc(b,c)=1$: as frações à esquerda estão em forma irredutível. Resta reduzir as frações à direita. Seja $g$ um divisor comum de $m^2-n^2$ e $m^2+n^2$; ele divide a soma $2m^2$ e a diferença $2n^2$. Como $\mdc(m,n)=1$, nenhum primo divide $m^2$ e $n^2$ ao mesmo tempo (lema de Euclides), e portanto $g\mid2$. Do mesmo modo, um primo ímpar que divida $2mn$ e $m^2+n^2$ divide $m$ ou $n$ e, pela soma, também o outro, o que é impossível; assim, $\mdc(2mn,m^2+n^2)$ é $1$ ou $2$.
+
+\emph{Caso 1: $m$ e $n$ de paridades opostas.} Então $m^2+n^2$ é ímpar, e as duas frações à direita de~\eqref{eq:fracoes} já são irredutíveis. Duas frações irredutíveis com denominadores positivos que são iguais têm numeradores e denominadores iguais; logo
+\[
+  c=m^2+n^2,\qquad a=m^2-n^2,\qquad b=2mn,
+\]
+que é a representação~\eqref{eq:param}.
+
+\emph{Caso 2: $m$ e $n$ ímpares.} Agora $m^2-n^2$, $m^2+n^2$ e $2mn$ são pares, de modo que os dois máximos divisores comuns acima valem exatamente $2$; note que $4\nmid2mn$, porque $mn$ é ímpar. As formas irredutíveis fornecem
+\[
+  c=\frac{m^2+n^2}{2},\qquad a=\frac{m^2-n^2}{2},\qquad b=mn.
+\]
+Defina $M=(m+n)/2$ e $N=(m-n)/2$, inteiros com $M>N>0$. Um cálculo direto dá
+\[
+  M^2-N^2=mn=b,\qquad 2MN=\frac{m^2-n^2}{2}=a,\qquad M^2+N^2=\frac{m^2+n^2}{2}=c.
+\]
+Um divisor comum de $M$ e $N$ divide $M+N=m$ e $M-N=n$, logo $\mdc(M,N)=1$; e $M+N=m$ é ímpar, logo $M$ e $N$ têm paridades opostas. Trocando os catetos, obtém-se a representação~\eqref{eq:param} com $(M,N)$ no lugar de $(m,n)$.
+\end{proof}
+
+Em nenhum passo usamos os restos de quadrados módulo $4$. A paridade de um dos catetos resulta da forma $2mn$ (caso~1) ou da fatoração $(m^2-n^2)/2=2MN$ (caso~2). Isso fornece a prova independente mencionada na Observação~\ref{obs:dependencia}.
+
+\begin{corolario}[Terceira demonstração do Teorema~\ref{teo:central}]\label{cor:terceira}
+O Teorema~\ref{teo:central} decorre do Teorema~\ref{teo:cordas}.
+\end{corolario}
+
+\begin{proof}
+Suponha $a,b$ ímpares e $a^2+b^2=c^2$ com $c\in\Z$. Substituindo $a,b,c$ por seus valores absolutos, podemos supor $a,b,c>0$, pois $c^2=a^2+b^2>0$. O máximo divisor comum $d=\mdc(a,b,c)$ divide o ímpar $a$ e é, portanto, ímpar. A terna reduzida $(a/d,b/d,c/d)$ é primitiva pelo Lema~\ref{lem:reducao} e tem os dois catetos ímpares. Pelo Teorema~\ref{teo:cordas}, porém, um de seus catetos tem a forma $2mn$, uma contradição.
+\end{proof}
+
+A prova por congruências continua sendo a mais curta. O Corolário~\ref{cor:terceira} mostra que o caminho pela parametrização também é válido, desde que a completude seja demonstrada sem pressupor o resultado.
+
+% ------------------------------------------------------------------
+\section{Extensões: obstruções por congruência}
+% ------------------------------------------------------------------
+
+Chamamos \emph{obstrução módulo $m$} a impossibilidade de uma equação já entre os restos módulo $m$. Como os restos de inteiros são determinados pelos inteiros, a impossibilidade nos restos implica a impossibilidade nos inteiros; a recíproca é falsa, como mostra a Observação~\ref{obs:necessidade}.
+
+\begin{proposicao}[Irracionalidade de uma raiz quadrada]\label{prop:irracional}
+Se $a,b\in\Z$ são ímpares, então $\sqrt{a^2+b^2}\notin\Q$.
+\end{proposicao}
+
+\begin{proof}
+Seja $S=a^2+b^2$. Pelo Teorema~\ref{teo:central}, $S$ é um inteiro positivo que não é quadrado perfeito. Suponha $\sqrt S=p/q$, com $p,q$ inteiros positivos, $\mdc(p,q)=1$. Então $p^2=Sq^2$. Se algum primo dividisse $q$, também dividiria $p^2$ e, consequentemente, $p$, contrariando $\mdc(p,q)=1$. Portanto $q=1$ e $S=p^2$, uma contradição.
+\end{proof}
+
+\begin{proposicao}[Soma de vários quadrados ímpares]\label{prop:varios}
+Se $k\ge1$ e $x_1,\dots,x_k$ são inteiros ímpares, uma condição necessária para que $x_1^2+\dots+x_k^2$ seja quadrado perfeito é
+\begin{equation}\label{eq:condicao8}
+  k\equiv0,\ 1\ \text{ou}\ 4\pmod8.
+\end{equation}
+Assim, se $k\equiv2,3,5,6$ ou $7\pmod8$, a soma não é quadrado perfeito.
+\end{proposicao}
+
+\begin{proof}
+Pelo Lema~\ref{lem:mod8}, cada parcela é congruente a $1$ módulo $8$, de modo que $x_1^2+\dots+x_k^2\equiv k\pmod8$. Os únicos restos de quadrados inteiros módulo $8$ são $0$, $1$ e $4$.
+\end{proof}
+
+\begin{observacao}[Necessidade não significa suficiência]\label{obs:necessidade}
+As congruências de~\eqref{eq:condicao8} não garantem que uma escolha dada dos $x_i$ produza um quadrado. Para $k=8$, oito parcelas iguais a $1^2$ somam $8$, que não é quadrado; mas sete parcelas $1^2$ e uma parcela $3^2$ somam $16=4^2$. Existem também exemplos com $k=4$ ($4\cdot1^2=2^2$) e $k=9$ ($9\cdot1^2=3^2$). Desse modo, a condição modular exclui certos valores de $k$, ao passo que a existência de representações nos demais casos é outra questão lógica.
+\end{observacao}
+
+% ------------------------------------------------------------------
+\section{Exercícios propostos}
+% ------------------------------------------------------------------
+
+Os exercícios exigem novas aplicações das ferramentas apresentadas. Cada enunciado é acompanhado de uma dica; as soluções estão reunidas no Apêndice~\ref{ap:solucoes}, depois da bibliografia.
+
+\begin{exercicio}\label{ex:hipotenusa3}
+Mostre que a hipotenusa de uma terna pitagórica primitiva nunca é divisível por $3$.
+\end{exercicio}
+\begin{dica}
+Combine a Proposição~\ref{prop:3e5} com o Lema~\ref{lem:coprimos} para concluir que exatamente um cateto é múltiplo de $3$; depois examine $c^2$ módulo $3$.
+\end{dica}
+
+\begin{exercicio}\label{ex:hipotenusa4}
+Prove que a hipotenusa $c$ de toda terna pitagórica primitiva satisfaz $c\equiv1\pmod4$.
+\end{exercicio}
+\begin{dica}
+Use a parametrização com parâmetros de paridades opostas e examine $m^2+n^2$ módulo $4$.
+\end{dica}
+
+\begin{exercicio}\label{ex:raio}
+Mostre que o raio $r$ da circunferência inscrita num triângulo pitagórico é inteiro.
+\end{exercicio}
+\begin{dica}
+Da igualdade entre a área $ab/2$ e o produto $rs$, com $s=(a+b+c)/2$, deduza $r=(a+b-c)/2$. Em seguida use a paridade dos lados de uma terna primitiva e o fator de escala.
+\end{dica}
+
+\begin{exercicio}\label{ex:41}
+Aplique a parametrização de Euclides a $(m,n)=(4,1)$, determine os lados e verifique a primitividade da terna.
+\end{exercicio}
+\begin{dica}
+Substitua os valores nas três expressões e calcule o máximo divisor comum dos catetos.
+\end{dica}
+
+\begin{exercicio}\label{ex:area}
+Demonstre que a área de todo triângulo pitagórico é divisível por $6$.
+\end{exercicio}
+\begin{dica}
+Um cateto é divisível por $4$ e algum cateto é divisível por $3$. Examine a área $ab/2$.
+\end{dica}
+
+\begin{exercicio}\label{ex:primos-hipotenusa}
+Se $p$ é um primo ímpar que divide a hipotenusa de uma terna pitagórica primitiva, prove que $p\equiv1\pmod4$.
+\end{exercicio}
+\begin{dica}
+Mostre que existe $u$ com $u^2\equiv-1\pmod p$, usando o Lema~\ref{lem:inverso}. Depois aplique a Proposição~\ref{prop:fermat}.
+\end{dica}
+
+\begin{exercicio}\label{ex:135}
+Decida se $1^2+3^2+5^2$ é um quadrado perfeito, sem extrair raízes.
+\end{exercicio}
+\begin{dica}
+Compare o número de parcelas com os restos possíveis de quadrados módulo $4$ ou módulo $8$.
+\end{dica}
+
+\begin{exercicio}\label{ex:catetos}
+Prove que todo inteiro $S\ge3$ é cateto de alguma terna pitagórica. Determine, em seguida, quais inteiros $S\ge3$ são catetos de alguma terna pitagórica \emph{primitiva}.
+\end{exercicio}
+\begin{dica}
+Se $S$ é ímpar, procure hipotenusa e cateto consecutivos cuja diferença de quadrados seja $S^2$. Se $S=2h$ é par, tente os outros lados $h^2-1$ e $h^2+1$. Para a segunda parte, use a Proposição~\ref{prop:mult4}.
+\end{dica}
+
+\begin{exercicio}\label{ex:cordas-impares}
+Para $t=1/3$ e $t=3/5$, calcule o ponto~\eqref{eq:racional-mn}, reduza as frações e identifique a terna primitiva correspondente. Determine os parâmetros $M,N$ do caso~2 da demonstração do Teorema~\ref{teo:cordas} e explique por que os catetos aparecem trocados.
+\end{exercicio}
+\begin{dica}
+Em ambos os casos $m$ e $n$ são ímpares. Compare o ponto obtido com o ponto associado a $t'=N/M$.
+\end{dica}
+
+\begin{exercicio}\label{ex:lista30}
+Determine todas as ternas pitagóricas primitivas com hipotenusa menor que $30$, desconsiderando a ordem dos catetos.
+\end{exercicio}
+\begin{dica}
+Liste $m>n>0$ com $m^2+n^2<30$, $\mdc(m,n)=1$ e paridades opostas.
+\end{dica}
+
+% ------------------------------------------------------------------
+\section{Síntese e indicações de leitura}
+% ------------------------------------------------------------------
+
+O problema inicial é resolvido pela obstrução $a^2+b^2\equiv2\pmod4$, incompatível com os restos possíveis de um quadrado inteiro. As propriedades das ternas pitagóricas introduzem condições mais fortes de divisibilidade e conduzem à classificação de Euclides. A demonstração aritmética dessa classificação usa a paridade dos lados e, por isso, não serve de prova independente da proposição inicial. O método das cordas obtém a mesma classificação sem esse recurso: a paridade de um cateto surge da própria forma das frações reduzidas, e o problema inicial volta a aparecer como corolário.
+
+Para prosseguimento no mesmo nível, recomenda-se começar por \emph{Aritmética}, de Hefez~\cite{hefez2022}, e por \emph{Introdução à Teoria dos Números}, de Santos~\cite{santos2020}. O livro de Martinez, Moreira, Saldanha e Tengan oferece um desenvolvimento posterior das equações diofantinas~\cite{martinez2010}. Para aprofundamento, podem-se consultar Hardy e Wright~\cite{hardy2008} e Niven, Zuckerman e Montgomery~\cite{niven1991}. Nesses textos, as congruências e a decomposição de números em somas de quadrados aparecem como parte de uma teoria aritmética mais extensa.
+
+% ------------------------------------------------------------------
+\begin{thebibliography}{99}
+\phantomsection
+\addcontentsline{toc}{section}{Referências bibliográficas}
+\small
+
+\bibitem{robson2001}
+E.~Robson. ``Neither Sherlock Holmes nor Babylon: A Reassessment of Plimpton~322''. \emph{Historia Mathematica} 28.3 (2001), pp.~167--206. \textsc{doi}: \href{https://doi.org/10.1006/hmat.2001.2317}{10.1006/hmat.2001.2317}.
+
+\bibitem{mansfield2017}
+D.~F.~Mansfield e N.~J.~Wildberger. ``Plimpton~322 is Babylonian Exact Sexagesimal Trigonometry''. \emph{Historia Mathematica} 44.4 (2017), pp.~395--419. \textsc{doi}: \href{https://doi.org/10.1016/j.hm.2017.08.001}{10.1016/j.hm.2017.08.001}.
+
+\bibitem{heath1956}
+Euclides. \emph{The Thirteen Books of Euclid's Elements}. Tradução e comentários de T.~L.~Heath. 2ª ed., três volumes (edição original de 1908). Livro~I: proposições 20, 22 e 48; Livro~X: Lema~1 que precede a Proposição~29. New York: Dover Publications, 1956.
+
+\bibitem{heath1910}
+T.~L.~Heath. \emph{Diophantus of Alexandria: A Study in the History of Greek Algebra}. 2ª ed. \emph{Arithmetica}, Livro~II, problema~8. Cambridge: Cambridge University Press, 1910.
+
+\bibitem{gauss1966}
+C.~F.~Gauss. \emph{Disquisitiones Arithmeticae}. Tradução inglesa de A.~A.~Clarke da obra publicada originalmente em 1801. New Haven: Yale University Press, 1966.
+
+\bibitem{hefez2022}
+A.~Hefez. \emph{Aritmética}. 3ª ed. Coleção PROFMAT. Rio de Janeiro: Sociedade Brasileira de Matemática, 2022.
+
+\bibitem{santos2020}
+J.~P.~de~O.~Santos. \emph{Introdução à Teoria dos Números}. 3ª ed. Coleção Matemática Universitária. Rio de Janeiro: Instituto de Matemática Pura e Aplicada, 2020.
+
+\bibitem{martinez2010}
+F.~B.~Martinez, C.~G.~T.~de~A.~Moreira, N.~C.~Saldanha e E.~Tengan. \emph{Teoria dos Números: um passeio com primos e outros números familiares pelo mundo inteiro}. Projeto Euclides. Rio de Janeiro: Instituto de Matemática Pura e Aplicada, 2010.
+
+\bibitem{igormath2026}
+Igor Math. \emph{Vídeo sobre paridade e ternas pitagóricas}. Vídeo que motivou a elaboração desta nota; a atribuição do enunciado a exame oficial não foi confirmada. 2026. \url{https://www.tiktok.com/@igormathbr/video/7696662886713773333} (acesso em 16/11/2026).
+
+\bibitem{ena2026}
+Sociedade Brasileira de Matemática. \emph{Exame Nacional de Acesso ao PROFMAT, ENA~2026: gabarito com soluções}. Prova nacional realizada em 1º de novembro de 2025, para ingresso em 2026. Documento oficial disponível em \url{https://profmat-sbm.org.br/wp-content/uploads/sites/4/sites/4/2025/11/ENA-2026-Gabarito-com-Solucoes.pdf} (acesso em 06/12/2026).
+
+\bibitem{hardy2008}
+G.~H.~Hardy e E.~M.~Wright. \emph{An Introduction to the Theory of Numbers}. 6ª ed. Oxford: Oxford University Press, 2008. \textsc{doi}: \href{https://doi.org/10.1093/oso/9780199219858.001.0001}{10.1093/oso/9780199219858.001.0001}.
+
+\bibitem{niven1991}
+I.~Niven, H.~S.~Zuckerman e H.~L.~Montgomery. \emph{An Introduction to the Theory of Numbers}. 5ª ed. New York: John Wiley \& Sons, 1991.
+
+\end{thebibliography}
+
+% ------------------------------------------------------------------
+\appendix
+\section{Soluções dos exercícios}\label{ap:solucoes}
+% ------------------------------------------------------------------
+
+As soluções são mantidas fora do corpo principal para preservar a utilidade das dicas.
+
+\medskip
+\noindent\textbf{Exercício~\ref{ex:hipotenusa3}.} Pela Proposição~\ref{prop:3e5}, algum cateto é múltiplo de $3$. Os dois não podem sê-lo, pois $3$ dividiria $\mdc(a,b)=1$ (Lema~\ref{lem:coprimos}). Assim, módulo $3$, um quadrado de cateto é $0$ e o outro é $1$, e $c^2\equiv1\pmod3$. Se $3\mid c$, teríamos $c^2\equiv0$. Logo $3\nmid c$.
+
+\medskip
+\noindent\textbf{Exercício~\ref{ex:hipotenusa4}.} Numa terna primitiva, podemos escrever $c=m^2+n^2$, com $m,n$ de paridades opostas. O quadrado do parâmetro par é $0$ módulo $4$ e o do parâmetro ímpar é $1$ módulo $4$. Portanto, $c\equiv1\pmod4$. A propriedade não vale para ternas não primitivas: em $(6,8,10)$, $10\equiv2\pmod4$.
+
+\medskip
+\noindent\textbf{Exercício~\ref{ex:raio}.} Se $A=ab/2$ é a área, $s=(a+b+c)/2$ é o semiperímetro e $r$ o raio inscrito, vale $A=rs$, pois os segmentos do incentro aos vértices dividem o triângulo em três triângulos de alturas iguais a $r$. Logo $r=ab/(a+b+c)$. Pela identidade pitagórica, $(a+b-c)(a+b+c)=(a+b)^2-c^2=2ab$; assim, $r=(a+b-c)/2$. Na terna primitiva, os lados têm paridades ímpar, par, ímpar, de modo que $a+b-c$ é par. Se a terna é $d$ vezes uma primitiva, o raio é $d$ vezes o raio inteiro correspondente. Portanto $r$ é sempre inteiro. Com a parametrização~\eqref{eq:param-geral}, obtém-se explicitamente $r=dn(m-n)$.
+
+\medskip
+\noindent\textbf{Exercício~\ref{ex:41}.} Temos $a=4^2-1^2=15$, $b=2\cdot4\cdot1=8$ e $c=4^2+1^2=17$. A terna é $(15,8,17)$, ou $(8,15,17)$ com catetos ordenados, e $\mdc(15,8)=1$.
+
+\medskip
+\noindent\textbf{Exercício~\ref{ex:area}.} A Proposição~\ref{prop:mult4} fornece $4\mid ab$ e a Proposição~\ref{prop:3e5} garante que $3\mid ab$. Como $\mdc(3,4)=1$, $12\mid ab$. A área $A=ab/2$ é, portanto, um inteiro divisível por $6$.
+
+\medskip
+\noindent\textbf{Exercício~\ref{ex:primos-hipotenusa}.} Suponha $p\mid c$ e a terna primitiva. Pelo Lema~\ref{lem:coprimos}, $p\nmid a$; pelo Lema~\ref{lem:inverso}, existe $a'$ com $aa'\equiv1\pmod p$. Como $a^2+b^2=c^2\equiv0$, vale $b^2\equiv-a^2\pmod p$. O inteiro $u=ba'$ satisfaz $u^2=b^2a'^2\equiv-(aa')^2\equiv-1\pmod p$; em particular, $p\nmid u$. A Proposição~\ref{prop:fermat} dá
+\begin{equation}\label{eq:fermat-sol}
+  1\equiv u^{p-1}=(u^2)^{(p-1)/2}\equiv(-1)^{(p-1)/2}\pmod p.
+\end{equation}
+Como $p$ é ímpar, $1\not\equiv-1\pmod p$. Portanto $(p-1)/2$ é par, e $p\equiv1\pmod4$.
+
+\medskip
+\noindent\textbf{Exercício~\ref{ex:135}.} Há três quadrados de números ímpares. Como cada um é congruente a $1$ módulo $4$, a soma é congruente a $3$ módulo $4$ e, portanto, não é um quadrado inteiro. O cálculo numérico $1+9+25=35$ confirma o resultado, mas não é necessário.
+
+\medskip
+\noindent\textbf{Exercício~\ref{ex:catetos}.} Se $S\ge3$ é ímpar, então $S^2$ é ímpar e $v=(S^2-1)/2$ e $w=(S^2+1)/2$ são inteiros positivos consecutivos, com $w^2-v^2=(w-v)(w+v)=S^2$. Portanto $(S,v,w)$ é pitagórica. Se $S=2h$ com $h\ge2$, então $(h^2+1)^2-(h^2-1)^2=4h^2=S^2$, de modo que $(S,h^2-1,h^2+1)$ é uma terna.
+
+Para a segunda parte, a resposta é: $S$ é cateto de uma terna primitiva se, e somente se, $S$ é ímpar ou $4\mid S$. De fato, se $S$ é ímpar, a terna $(S,v,w)$ é primitiva, pois $v$ e $w$ são consecutivos e $\mdc(v,w)=1$. Se $S=2h$ com $h$ par, os números $h^2-1$ e $h^2+1$ são ímpares e diferem de $2$, logo $\mdc(h^2-1,h^2+1)=1$ e a terna é primitiva; por exemplo, $S=4$ fornece $(4,3,5)$. Por fim, se $S\equiv2\pmod4$, a Proposição~\ref{prop:mult4} exclui $S$ como cateto par de uma terna primitiva, e $S$ não pode ser o cateto ímpar. Assim, $S=6$ aparece em $(6,8,10)$, mas em nenhuma terna primitiva.
+
+\medskip
+\noindent\textbf{Exercício~\ref{ex:cordas-impares}.} Para $t=1/3$, temos $(m,n)=(3,1)$ e~\eqref{eq:racional-mn} dá $(x,y)=(8/10,\,6/10)=(4/5,\,3/5)$, isto é, a terna $(4,3,5)$; aqui $M=2$, $N=1$. Para $t=3/5$, temos $(m,n)=(5,3)$ e $(x,y)=(16/34,\,30/34)=(8/17,\,15/17)$, isto é, a terna $(8,15,17)$; aqui $M=4$, $N=1$. Em ambos os casos o cateto associado a $x$ é o par, $2MN$. O ponto obtido com $t'=N/M$ é $(3/5,\,4/5)$ ou $(15/17,\,8/17)$, simétrico do anterior em relação à reta $y=x$: trocar $t$ por $t'$ troca os papéis de $x$ e $y$ e, portanto, os catetos.
+
+\medskip
+\noindent\textbf{Exercício~\ref{ex:lista30}.} Os únicos pares admissíveis, com $m^2+n^2<30$, são $(2,1)$, $(3,2)$, $(4,1)$, $(4,3)$ e $(5,2)$. Eles fornecem, ordenados pelos valores da hipotenusa, $(3,4,5)$, $(5,12,13)$, $(8,15,17)$, $(7,24,25)$ e $(20,21,29)$. O Teorema~\ref{teo:euclides} assegura que a lista está completa, e a unicidade do Corolário~\ref{cor:classificacao} assegura que não há repetições, a menos da troca dos catetos.
+
+\end{document}
