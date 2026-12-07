@@ -1,0 +1,706 @@
+% !TeX program = pdflatex
+% Compilação: pdflatex (duas passagens). Fonte autocontida.
+\documentclass[11pt,a4paper]{article}
+
+% Tipografia e configuração da página
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,left=2.4cm,right=2.4cm,top=2.10cm,bottom=2.10cm,headheight=14pt,headsep=15pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tabularx,array}
+\usepackage{needspace}
+\usepackage{graphicx,tikz}
+\usepackage{caption,subcaption,placeins,float}
+\usepackage{xcolor,fancyhdr}
+\definecolor{primaryblue}{RGB}{24,64,120}
+\definecolor{accentteal}{RGB}{15,110,110}
+\definecolor{accentred}{RGB}{175,35,35}
+\definecolor{trianglecolor}{RGB}{159,105,22}
+\usepackage[colorlinks=true,linkcolor=primaryblue,citecolor=primaryblue,urlcolor=primaryblue,
+  pdftitle={Resolução de uma equação polinomial de grau 10},
+  pdfauthor={Osvaldo L. Santos-Pereira},
+  pdfsubject={Nota de aula de matemática: raízes da unidade e polinômios ciclotômicos},
+  pdfkeywords={equações polinomiais, raízes da unidade, fórmula de De Moivre, multiplicidade, polinômios ciclotômicos},
+  bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+
+% Metadados e contatos do autor
+\newcommand{\AuthorName}{Osvaldo L. Santos-Pereira}
+\newcommand{\AuthorEmail}{olsp@if.ufrj.br}
+\newcommand{\AuthorORCID}{0000-0003-2231-517X}
+\newcommand{\AuthorContact}{\href{mailto:\AuthorEmail}{\AuthorEmail}\\[-0.1em]
+\small Open Researcher and Contributor ID (ORCID): \href{https://orcid.org/\AuthorORCID}{\AuthorORCID}}
+\newcommand{\ShortTitle}{Resolução de uma equação polinomial de grau 10}
+\newcommand{\DocumentDate}{2 de dezembro de 2026 --- versão final}
+\DeclareMathOperator{\sen}{sen}
+\DeclareMathOperator{\mdc}{mdc}
+\DeclareMathOperator{\grau}{grau}
+\numberwithin{equation}{section}
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[section]
+\theoremstyle{remark}
+\newtheorem{observacao}{Observação}[section]
+\addto\captionsbrazil{%
+  \renewcommand{\figurename}{Figura}%
+  \renewcommand{\tablename}{Tabela}%
+  \renewcommand{\refname}{Referências}%
+  \renewcommand{\proofname}{Demonstração}%
+}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\interdisplaylinepenalty=10000
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{9pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{9pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{5pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{7pt plus 2pt minus 2pt}%
+}
+\captionsetup[subfigure]{font=small,labelformat=parens,skip=4pt,justification=centering}
+\captionsetup{font=small,labelfont=bf,labelsep=period,skip=6pt}
+\setlength{\textfloatsep}{12pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 3pt minus 3pt}
+\renewcommand{\refname}{Referências}
+\emergencystretch=1em
+\raggedbottom
+
+% Cabeçalho e rodapé editorial
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape \ShortTitle}
+\fancyhead[R]{\small Nota de aula}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.3pt}%
+}
+
+\title{\vspace{-1.0em}\textbf{Resolução de uma equação polinomial de grau 10}\\[0.4em]
+\large Fatoração por agrupamento, raízes da unidade\\ e polinômios ciclotômicos}
+\author{\AuthorName\\[0.3em]
+\small Instituto de Física, Universidade Federal do Rio de Janeiro (UFRJ)\\[-0.1em]
+\small \AuthorContact}
+\date{\small \DocumentDate}
+
+% Geometria comum aos dois painéis; coordenadas em ângulos polares.
+\newcommand{\RootAxes}{%
+    \path[use as bounding box] (-1.67,-1.48) rectangle (1.67,1.48);
+    \draw[->,gray!75,thin] (-1.30,0)--(1.30,0);
+    \draw[->,gray!75,thin] (0,-1.30)--(0,1.30);
+    \node[anchor=north west] at (1.22,-0.04) {$\operatorname{Re}(x)$};
+    \node[anchor=west] at (0.06,1.36) {$\operatorname{Im}(x)$};
+    \draw[gray!75] (0,0) circle (1);
+}
+\newcommand{\Dodecagon}{%
+    \draw[primaryblue!70,thin] (0:1)--(30:1)--(60:1)--(90:1)--(120:1)--(150:1)--(180:1)--(210:1)--(240:1)--(270:1)--(300:1)--(330:1)--cycle;
+}
+\newcommand{\RootMarkers}{%
+    \foreach \a in {0,90,180,270}{
+        \draw[accentred,thick] (\a:1) ++(-2.0pt,-2.0pt)--++(4.0pt,4.0pt);
+        \draw[accentred,thick] (\a:1) ++(-2.0pt,2.0pt)--++(4.0pt,-4.0pt);
+    }
+    \foreach \a in {30,150,210,330}{\fill[primaryblue] (\a:1) circle (1.65pt);}
+    \foreach \a in {60,300}{\fill[accentteal] (\a:1) ++(-1.8pt,-1.8pt) rectangle ++(3.6pt,3.6pt);}
+    \foreach \a in {120,240}{%
+        \fill[primaryblue] (\a:1) circle (1.65pt);
+        \draw[primaryblue,thick] (\a:1) circle (3.3pt);
+    }
+}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent Estuda-se uma equação polinomial de grau $10$ cujos coeficientes permitem uma fatoração por agrupamento. Após uma breve contextualização histórica e uma revisão de números complexos e polinômios, a equação é resolvida por redução a equações quadráticas e extração de raízes quartas. A análise algébrica e geométrica fornece oito raízes distintas sobre a circunferência unitária, seis simples e duas duplas. A decomposição em polinômios ciclotômicos de índices $3$, $6$ e $12$ explica as ordens multiplicativas das soluções e suas multiplicidades.
+
+\smallskip
+{\raggedright\noindent\textbf{Palavras-chave:} \mbox{equações polinomiais;}\allowbreak{} \mbox{raízes da unidade;}\allowbreak{} \mbox{fórmula de De Moivre;}\allowbreak{} \mbox{multiplicidade;}\allowbreak{} \mbox{polinômios ciclotômicos.}\par}
+\end{abstract}
+
+\section{Introdução}\label{sec:introducao}
+
+Nesta nota, consideramos o problema de determinar todas as raízes complexas da equação
+\begin{equation}\label{eq:principal}
+    P(x) = 1 + x + x^2 + x^4 + x^5 + x^6 + x^8 + x^9 + x^{10} = 0.
+\end{equation}
+A ausência dos termos de graus $3$ e $7$ permite decompor a expressão em dois fatores; o segundo deles pode ser reduzido a uma equação quadrática por uma substituição.
+
+A investigação das equações de grau elevado conduz à distinção entre a resolução geral por radicais, cujas limitações foram estabelecidas por Ruffini e Abel, e a resolução de equações particulares, por meio de suas propriedades algébricas. Nas \textit{Disquisitiones Arithmeticae} (1801), Gauss relacionou a divisão da circunferência à construção de polígonos regulares. Essa conexão é diretamente pertinente ao problema: as soluções de \eqref{eq:principal} são raízes da unidade, e sua distribuição geométrica permite interpretar os fatores do polinômio e as multiplicidades de suas raízes \cite{katzparshall}; ver também Stewart \cite[capítulos~20 e~21]{stewart}.
+
+\textit{Pré-requisitos.} A nota destina-se a estudantes do final do ensino médio e do início da graduação, familiarizados com potências, fatoração, equações quadráticas e trigonometria elementar. Não se exige conhecimento de teoria de corpos nem de cálculo diferencial: a demonstração principal é algébrica, e o critério que utiliza derivadas aparece apenas como observação.
+
+\textit{Organização da nota.} A Seção~\ref{sec:preliminares} apresenta os conceitos necessários; as Seções~\ref{sec:problema} a~\ref{sec:fator2} desenvolvem a fatoração e a resolução; a Seção~\ref{sec:solucao} determina as multiplicidades; e a Seção~\ref{sec:geometria} interpreta as soluções geometricamente e por meio de polinômios ciclotômicos.
+
+\Needspace{5\baselineskip}
+\section{Preliminares}\label{sec:preliminares}
+
+As referências para esta revisão são Iezzi \cite{iezzi} e Needham \cite{needham}. Para um estudo posterior de polinômios, ver Prasolov \cite{prasolov} e Dummit e Foote \cite{dummit}.
+
+\subsection{Números complexos e conjugação}
+
+Um número complexo tem a forma
+\begin{equation}\label{eq:complexo-def}
+    z=a+ib,\qquad a,b\in\mathbb R,\qquad i^2=-1.
+\end{equation}
+Denotamos por $\mathbb C$ o corpo dos números complexos e por $\mathbb R$ o dos reais. A parte real de $z$ é $a=\operatorname{Re}(z)$, e a parte imaginária é $b=\operatorname{Im}(z)$. O conjugado e o módulo satisfazem
+\begin{equation}\label{eq:complexo-conjugado}
+    \overline z=a-ib,\qquad |z|=\sqrt{a^2+b^2},\qquad z\overline z=|z|^2.
+\end{equation}
+Se $z\neq0$, então $z^{-1}=\overline z/|z|^2$. Em particular, quando $|z|=1$, o inverso e o conjugado coincidem.
+
+\subsection{Forma polar, notação exponencial e fórmula de De Moivre}
+
+Para $z\neq0$, sejam $r=|z|>0$ e $\theta$ um argumento, definido a menos de múltiplos de $2\pi$. A representação polar é
+\begin{equation}\label{eq:forma-polar-prelim}
+   z=r(\cos\theta+i\sen\theta),\qquad a=r\cos\theta,\qquad b=r\sen\theta.
+\end{equation}
+A Figura~\ref{fig:complexo-prelim} mostra essas projeções no plano de Argand--Gauss e a reflexão que produz o conjugado.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.92cm,y=.92cm,font=\small]
+  \draw[->,gray!80] (-.38,0)--(3.55,0) node[right] {$\operatorname{Re}(z)$};
+  \draw[->,gray!80] (0,-1.68)--(0,1.83) node[above] {$\operatorname{Im}(z)$};
+  \draw[dashed,gray!75] (2.1,1.30)--(2.1,-1.30) (0,1.30)--(2.1,1.30) (0,-1.30)--(2.1,-1.30);
+  \draw[->,thick,primaryblue] (0,0)--(2.1,1.30) node[above right] {$z=a+ib$};
+  \draw[->,thick,accentteal] (0,0)--(2.1,-1.30) node[below right] {$\overline z=a-ib$};
+  \node[primaryblue,above left] at (1.05,.65) {$r$};
+  \node[accentteal,below left] at (1.05,-.65) {$r$};
+  \draw[primaryblue,->] (.62,0) arc[start angle=0,end angle=31.76,radius=.62];
+  \node[primaryblue] at (.92,.25) {$\theta$};
+  \draw[accentteal,->] (.62,0) arc[start angle=0,end angle=-31.76,radius=.62];
+  \node[accentteal] at (.98,-.25) {$-\theta$};
+  \node[below left] at (0,0) {$0$};
+  \node[below right] at (2.1,0) {$a$};
+  \node[left] at (0,1.30) {$b$};
+  \node[left] at (0,-1.30) {$-b$};
+\end{tikzpicture}
+\caption{Representação polar e conjugação complexa. O esquema ilustra o caso $a,b>0$: os pontos $z$ e $\overline z$ têm o mesmo módulo e argumentos opostos.}
+\label{fig:complexo-prelim}
+\end{figure}
+
+Adotamos a notação exponencial para a expressão trigonométrica:
+\begin{equation}\label{eq:euler-prelim}
+    e^{i\theta}:=\cos\theta+i\sen\theta,\qquad z=re^{i\theta}.
+\end{equation}
+A identificação dessa expressão com a exponencial complexa, conhecida como fórmula de Euler, não é necessária nesta nota. Multiplicando duas expressões e usando $i^2=-1$ e as fórmulas de adição dos ângulos, obtemos
+\begin{equation}\label{eq:adicao-trig}
+\begin{aligned}
+(\cos\theta+i\sen\theta)(\cos\varphi+i\sen\varphi)
+ &=\cos\theta\cos\varphi-\sen\theta\sen\varphi\\
+ &\quad+i(\sen\theta\cos\varphi+\cos\theta\sen\varphi)\\
+ &=\cos(\theta+\varphi)+i\sen(\theta+\varphi).
+\end{aligned}
+\end{equation}
+Portanto, se $z=re^{i\theta}$ e $w=se^{i\varphi}$, com $r,s>0$, então
+\begin{equation}\label{eq:produto-polar-prelim}
+    zw=rs\,e^{i(\theta+\varphi)}.
+\end{equation}
+Os módulos se multiplicam e os argumentos se somam. Por indução sobre o inteiro positivo $n$, a aplicação sucessiva dessa regra, com o caso inicial $n=1$, fornece a fórmula de De Moivre:
+\begin{equation}\label{eq:moivre-prelim}
+    (\cos\theta+i\sen\theta)^n=\cos(n\theta)+i\sen(n\theta).
+\end{equation}
+Para $n=0$, ambos os membros valem $1$; para $n<0$, usa-se o inverso, cujo argumento é $-\theta$. Logo, para todo inteiro $n$, vale também $z^n=r^n e^{in\theta}$, propriedade empregada na extração de raízes.
+
+\Needspace{4\baselineskip}
+\subsection{Polinômios, monômios e grau}
+
+Um polinômio não nulo com coeficientes complexos é uma soma finita de termos $a_jx^j$, com $j$ inteiro não negativo:
+\begin{equation}\label{eq:polinomio-def}
+    F(x)=\sum_{j=0}^{n}a_jx^j,\qquad a_n\neq0.
+\end{equation}
+Cada termo não nulo é um monômio de grau $j$. O grau de $F$, denotado por $\grau(F)=n$, é o maior expoente com coeficiente não nulo. Se $a_n=1$, o polinômio é mônico. Constantes não nulas têm grau zero, e o polinômio nulo não tem grau finito. 
+
+\begin{teorema}[Grau do produto]
+Se $F$ e $G$ são polinômios não nulos com coeficientes complexos, então
+\begin{equation}\label{eq:grau-produto-prelim}
+    \grau(FG)=\grau(F)+\grau(G).
+\end{equation}
+\end{teorema}
+De fato, sejam $a_m$ e $b_n$ os coeficientes líderes de $F$ e $G$, de graus $m$ e $n$. O único termo de grau $m+n$ no produto tem coeficiente $a_m b_n\neq0$, pois o produto de dois números complexos não nulos é não nulo. Logo, esse termo não se cancela e determina o grau de $FG$.
+
+Para a soma, se $F+G\neq0$, vale apenas
+\begin{equation}\label{eq:grau-soma-prelim}
+    \grau(F+G)\leq\max\{\grau(F),\grau(G)\}.
+\end{equation}
+Por exemplo, $(x^3+x)+(-x^3+x^2)=x^2+x$ tem grau dois, enquanto o produto dos mesmos polinômios tem grau seis. A redução do grau na soma decorre do cancelamento dos termos cúbicos.
+
+\Needspace{5\baselineskip}
+\subsection{Raízes, fatores e multiplicidades}\label{sec:teoremas-prelim}
+
+Se $F(\alpha)=0$, dizemos que $\alpha$ é uma raiz de $F$. O teorema do resto afirma que existe um polinômio $Q$ tal que
+\begin{equation}\label{eq:teorema-resto-prelim}
+    F(x)=(x-\alpha)Q(x)+F(\alpha).
+\end{equation}
+Daí resulta o teorema do fator: $F(\alpha)=0$ se, e somente se, $(x-\alpha)\mid F(x)$, onde o símbolo $\mid$ denota divisibilidade. A raiz $\alpha$ possui multiplicidade $m\geq1$ quando
+\begin{equation}\label{eq:multiplicidade-prelim}
+    F(x)=(x-\alpha)^mH(x),\qquad H(\alpha)\neq0.
+\end{equation}
+Quando $m=1$, a raiz é simples; quando $m=2$, é dupla. Por exemplo, $(x-1)^2(x+2)$ tem grau três e duas raízes distintas. As multiplicidades se somam no produto, pois os expoentes dos fatores lineares se somam.
+
+\begin{teorema}[Fundamental da Álgebra]\label{thm:tfa} Todo polinômio complexo de grau $n\geq1$ possui ao menos uma raiz complexa. Aplicando sucessivamente o teorema do fator, obtém-se
+\begin{equation}\label{eq:tfa-prelim}
+    F(x)=a_n\prod_{j=1}^{n}(x-\alpha_j),\qquad \alpha_j\in\mathbb C.
+\end{equation}
+Os fatores podem repetir-se: há exatamente $n$ raízes contadas com suas multiplicidades \cite[capítulo~2, seções~2.2--2.3]{stewart}.
+\end{teorema}
+
+\begin{teorema}[Abel--Ruffini] Para graus $n\geq5$, não existe uma fórmula geral por radicais em função dos coeficientes que resolva todas as equações polinomiais de grau $n$. Isso não impede a resolução por radicais de equações particulares \cite[capítulos~15 e~18]{stewart}.
+\end{teorema}
+As demonstrações desses dois teoremas gerais não são necessárias para resolver o problema desta nota.
+
+\Needspace{5\baselineskip}
+\subsection{Raízes da unidade}\label{sec:raizes-unidade}
+Para um inteiro positivo $n$, uma raiz $n$-ésima da unidade é um número complexo $z$ tal que $z^n=1$. A \textbf{ordem multiplicativa} de uma raiz da unidade é o menor inteiro positivo $d$ para o qual $z^d=1$. Uma raiz $n$-ésima da unidade é dita \textbf{primitiva} quando sua ordem multiplicativa é exatamente $n$.
+
+\FloatBarrier
+\Needspace{5\baselineskip}
+\section{Estrutura do polinômio}\label{sec:problema}
+
+Pela Subseção~\ref{sec:teoremas-prelim}, a equação \eqref{eq:principal} tem dez raízes contadas com multiplicidade. A fatoração depende da estrutura dos coeficientes.
+
+Os coeficientes, em ordem crescente das potências de $x$, constituem o truncamento da sequência periódica $(1,1,1,0,1,1,1,0,\ldots)$, de período $4$. As lacunas em $x^3$ e $x^7$ separam três blocos de potências consecutivas:
+\begin{equation}\label{eq:blocos}
+    \underbrace{1,\ x,\ x^2}_{\text{Bloco 1}}\quad \underbrace{0x^3}_{\text{ausente}}\quad \underbrace{x^4,\ x^5,\ x^6}_{\text{Bloco 2}}\quad \underbrace{0x^7}_{\text{ausente}}\quad \underbrace{x^8,\ x^9,\ x^{10}}_{\text{Bloco 3}}.
+\end{equation}
+
+\Needspace{4\baselineskip}
+O polinômio $P$ é palíndromo: $x^{10}P(1/x)=P(x)$ para $x\neq0$. Assim, o conjunto de suas raízes é fechado sob a inversão $x\mapsto1/x$, que coincide com a conjugação na circunferência unitária. A conjugação também preserva as raízes porque os coeficientes são reais.
+
+\Needspace{5\baselineskip}
+\section{Fatoração por agrupamento}\label{sec:fatoracao}
+
+Para explorar a periodicidade dos coeficientes, agrupamos as potências consecutivas em três parcelas:
+\begin{equation}\label{eq:agrupamento}
+    (1 + x + x^2) + (x^4 + x^5 + x^6) + (x^8 + x^9 + x^{10}) = 0.
+\end{equation}
+
+Colocamos em evidência as menores potências de cada parcela: $1$, $x^4$ e $x^8$. As três parcelas passam a conter o mesmo trinômio:
+\begin{equation}\label{eq:fator-comum}
+    1 \cdot (1 + x + x^2) + x^4(1 + x + x^2) + x^8(1 + x + x^2) = 0.
+\end{equation}
+
+Pela propriedade distributiva, reunimos o fator comum, enquanto $1$, $x^4$ e $x^8$ formam o segundo fator:
+\begin{equation}\label{eq:fatorada}
+    P(x) = (1 + x + x^2)(1 + x^4 + x^8) = 0.
+\end{equation}
+
+Em $\mathbb C$, um produto é nulo se, e somente se, ao menos um fator for nulo. Resolvemos, portanto, as equações $1+x+x^2=0$ (grau $2$) e $1+x^4+x^8=0$ (grau $8$), contabilizando eventuais raízes comuns.
+
+\Needspace{5\baselineskip}
+\section{Resolução do fator 1: \texorpdfstring{$1 + x + x^2 = 0$}{1 + x + x² = 0}}\label{sec:fator1}
+
+Aplicando a fórmula quadrática a $ax^2+bx+c=0$, com $a=b=c=1$, temos discriminante $\Delta=1^2-4(1)(1)=-3$. Suas raízes quadradas são $\pm i\sqrt{3}$; logo,
+\begin{equation}\label{eq:quadratica}
+    x = \frac{-1 \pm i\sqrt{3}}{2} = -\frac{1}{2} \pm i\frac{\sqrt{3}}{2}.
+\end{equation}
+
+As soluções têm partes reais iguais e partes imaginárias de sinais opostos; são, portanto, conjugadas.
+
+\Needspace{4\baselineskip}
+\subsection{Forma polar das raízes}
+
+Para converter as soluções de \eqref{eq:quadratica} à forma polar $x=re^{i\theta}$, calculamos primeiro o módulo:
+\[
+    r = |x| = \sqrt{\left(-\frac{1}{2}\right)^2 + \left(\pm\frac{\sqrt{3}}{2}\right)^2} = \sqrt{\frac{1}{4} + \frac{3}{4}} = 1.
+\]
+Como $r=1$, a parte real de cada raiz é $\cos\theta=-1/2$ e a parte imaginária é $\sen\theta=\pm\sqrt{3}/2$. Escolhendo os argumentos no intervalo $[0,2\pi)$, a raiz $x_1=-1/2+i\sqrt{3}/2$ está no segundo quadrante e tem argumento $\theta=2\pi/3$ ($120^\circ$). A raiz $x_2=-1/2-i\sqrt{3}/2$ está no terceiro quadrante e tem argumento $\theta=4\pi/3$ ($240^\circ$), congruente a $-2\pi/3$ módulo $2\pi$.
+
+O fator 1 fornece duas raízes simples distintas:
+\begin{equation}\label{eq:omega}
+    \omega = e^{2\pi i/3} \qquad \text{e} \qquad \omega^2 = e^{4\pi i/3}.
+\end{equation}
+
+As soluções acima são as duas raízes cúbicas primitivas, no sentido da Subseção~\ref{sec:raizes-unidade}, pois têm terceira potência igual a $1$ e nenhuma potência de expoente inteiro positivo menor que $3$ igual a $1$.
+
+\Needspace{5\baselineskip}
+\section{Resolução do fator 2: \texorpdfstring{$1 + x^4 + x^8 = 0$}{1 + x⁴ + x⁸ = 0}}\label{sec:fator2}
+
+Introduzindo a variável auxiliar $t=x^4$, temos $x^8=t^2$. Recuperamos a equação quadrática resolvida na Seção~\ref{sec:fator1}:
+\begin{equation}\label{eq:substituicao}
+    1 + t + t^2 = 0 \implies t = -\frac{1}{2} \pm i\frac{\sqrt{3}}{2} = e^{\pm 2\pi i/3}.
+\end{equation}
+
+Para determinar $x$, resta resolver a equação binomial $x^4=t$ para cada um dos dois valores de $t$.
+
+\Needspace{4\baselineskip}
+\subsection{Extração de raízes quartas como corolário da fórmula de De Moivre}
+
+Dado $t=re^{i\varphi}\neq0$ e um inteiro positivo $n$, escrevemos $x=\rho e^{i\theta}$. Pela fórmula de De Moivre \eqref{eq:moivre-prelim}, a igualdade $x^n=t$ exige $\rho^n=r$ e $n\theta=\varphi+2k\pi$, com $k$ inteiro. Extraindo a raiz positiva do módulo e dividindo o argumento por $n$, obtemos
+\begin{equation}\label{eq:raizes-n}
+    x_k=r^{1/n}e^{i(\varphi+2k\pi)/n},\qquad k=0,1,\ldots,n-1.
+\end{equation}
+
+Dois índices dão a mesma raiz se, e somente se, a diferença entre seus argumentos é um múltiplo de $2\pi$, isto é, se os índices são congruentes módulo $n$. Os índices $k=0,\ldots,n-1$ representam todas as classes de congruência e geram exatamente $n$ raízes distintas.
+
+Neste problema, $r=1$ e $\varphi=\pm 2\pi/3$. Para $n=4$, cada sinal produz quatro argumentos espaçados por $\pi/2$, e os dois conjuntos não se intersectam porque correspondem a valores distintos de $t$. Obtemos oito raízes:
+\begin{equation}\label{eq:raizes-quartas}
+    x = e^{i\left(\frac{2k\pi \pm \frac{2\pi}{3}}{4}\right)} = e^{i\left(\frac{6k \pm 2}{12}\pi\right)} = e^{i\left(\frac{3k \pm 1}{6}\pi\right)}, \qquad k \in \{0, 1, 2, 3\}.
+\end{equation}
+
+A Tabela~\ref{tab:argumentos-quartas} organiza os argumentos de \eqref{eq:raizes-quartas} por índice $k$ e sinal. O sinal negativo corresponde a $t=e^{-2\pi i/3}$ e o positivo a $t=e^{2\pi i/3}$. A conversão de radianos para graus é feita multiplicando o argumento por $180^\circ/\pi$. Para $k=0$ e sinal negativo, somamos $2\pi$ a $-\pi/6$, obtendo $11\pi/6$ no intervalo $[0,2\pi)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Argumentos das raízes quartas de $t=e^{\pm 2\pi i/3}$, em função do índice $k$ e do sinal escolhido na equação \eqref{eq:raizes-quartas}.}
+\label{tab:argumentos-quartas}
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular*}{0.95\textwidth}{@{\extracolsep{\fill}}ccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Sinal negativo}} & \multicolumn{2}{c}{\textbf{Sinal positivo}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+$k$ & \textbf{Radianos} & \textbf{Graus} & \textbf{Radianos} & \textbf{Graus} \\
+\midrule
+$0$ & $11\pi/6$ & $330^\circ$ & $\pi/6$ & $30^\circ$ \\
+$1$ & $2\pi/6=\pi/3$ & $60^\circ$ & $4\pi/6=2\pi/3$ & $120^\circ$ \\
+$2$ & $5\pi/6$ & $150^\circ$ & $7\pi/6$ & $210^\circ$ \\
+$3$ & $8\pi/6=4\pi/3$ & $240^\circ$ & $10\pi/6=5\pi/3$ & $300^\circ$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Por exemplo, para $k=1$, os argumentos são $2\pi/6$ e $4\pi/6$, isto é, $60^\circ$ e $120^\circ$. Cada bloco de colunas contém as quatro raízes de um mesmo $t$. Os argumentos $120^\circ$ e $240^\circ$ coincidem com os do fator 1.
+
+\FloatBarrier
+\Needspace{5\baselineskip}
+\section{Conjunto de soluções e multiplicidades}\label{sec:solucao}
+
+As seções anteriores determinaram as soluções de cada fator. Podemos agora enunciar o resultado central da nota e demonstrar a multiplicidade de cada solução.
+
+\begin{teorema}\label{thm:principal}
+O polinômio $P$ definido em \eqref{eq:principal} possui oito raízes distintas da forma $x=e^{i\theta}$, com argumentos
+\begin{equation}\label{eq:argumentos}
+    \theta \in \left\{ \frac{\pi}{6},\; \frac{\pi}{3},\; \frac{2\pi}{3},\; \frac{5\pi}{6},\; \frac{7\pi}{6},\; \frac{4\pi}{3},\; \frac{5\pi}{3},\; \frac{11\pi}{6} \right\}.
+\end{equation}
+
+As raízes de argumentos $2\pi/3$ e $4\pi/3$ têm multiplicidade $2$, e as demais têm multiplicidade $1$.
+\end{teorema}
+
+\Needspace{7\baselineskip}
+\subsection{Multiplicidades}
+
+\begin{proof}[Demonstração]
+O conjunto \eqref{eq:argumentos} decorre da extração de raízes quartas e da inclusão das raízes do primeiro fator na Tabela~\ref{tab:argumentos-quartas}. Resta demonstrar que somente as duas raízes cúbicas primitivas são duplas. A identidade $(u-1)(1+u+u^2)=u^3-1$, aplicada a $u=x$ e $u=x^4$ na fatoração \eqref{eq:fatorada}, fornece
+\begin{equation}\label{eq:identidade}
+    (x - 1)(x^4 - 1) P(x) = (x^3 - 1)(x^{12} - 1).
+\end{equation}
+
+Para contar as multiplicidades, aplicamos \eqref{eq:raizes-n} com $t=1$ e $n\geq1$. A equação $x^n=1$ possui exatamente $n$ raízes distintas:
+\begin{equation}\label{eq:raizes-unidade-simples}
+    x_k=e^{2\pi i k/n},\qquad k=0,1,\ldots,n-1.
+\end{equation}
+Como $x^n-1$ tem grau $n$, o Teorema Fundamental da Álgebra, na forma de \eqref{eq:tfa-prelim}, exige que a soma das multiplicidades seja $n$. Cada uma das $n$ raízes tem multiplicidade ao menos $1$; portanto, todas têm multiplicidade exatamente $1$.
+
+\medskip
+\Needspace{5\baselineskip}
+\noindent\textit{Análise do membro direito.} As três raízes de $x^3-1$ são $1$, $\omega$ e $\omega^2$. Todas também são raízes de $x^{12}-1$, pois $12=4\cdot 3$ e
+\begin{equation}\label{eq:inclusao-cubicas}
+    \alpha^3=1\quad\Longrightarrow\quad
+    \alpha^{12}=(\alpha^3)^4=1.
+\end{equation}
+\nopagebreak[4]
+Portanto, cada uma dessas três raízes aparece uma vez em cada fator do membro direito de \eqref{eq:identidade}, totalizando multiplicidade $2$. As outras nove raízes décimas segundas da unidade aparecem somente no fator $x^{12}-1$ e têm multiplicidade $1$.
+
+\medskip
+\noindent\textit{Análise do membro esquerdo.} Escrevemos o prefator como o produto de fatores lineares. O fator $x^4-1$ é uma diferença de quadrados, que pode ser decomposta primeiro em $x^2-1$ e $x^2+1$ e depois em fatores de grau um sobre $\mathbb{C}$:
+\begin{equation}\label{eq:prefator}
+\begin{aligned}
+    (x-1)(x^4-1)&=(x-1)(x^2-1)(x^2+1)\\
+      &=(x-1)^2(x+1)(x-i)(x+i).
+\end{aligned}
+\end{equation}
+Assim, o prefator possui uma raiz dupla em $x=1$ e três raízes simples em $-1$, $i$ e $-i$. O prefator não se anula em nenhum outro ponto da circunferência unitária.
+
+Denotemos por $m_\alpha(F)$ a multiplicidade de $\alpha$ como raiz de $F\neq0$, com valor zero se $F(\alpha)\neq0$. Pela aditividade das multiplicidades no produto,
+\begin{equation}\label{eq:subtracao-mult}
+\begin{aligned}
+    m_\alpha(P)={}&m_\alpha(x^3-1)+m_\alpha(x^{12}-1)\\
+          &-m_\alpha(x-1)-m_\alpha(x^4-1).
+\end{aligned}
+\end{equation}
+Essa relação compara expoentes de fatores lineares, sem dividir os valores dos polinômios em $\alpha$.
+
+Em $\alpha=1$, ambos os termos positivos e ambos os termos negativos contribuem com uma unidade. Nos pontos $-1$, $i$ e $-i$, apenas o fator $x^{12}-1$ e o fator $x^4-1$ contribuem. Obtemos, respectivamente,
+\begin{equation}\label{eq:mult-excluidas}
+    m_1(P)=2-2=0,\qquad
+    m_{-1}(P)=m_i(P)=m_{-i}(P)=1-1=0.
+\end{equation}
+Esses quatro pontos são, portanto, excluídos do conjunto de soluções. Em $\omega$ e $\omega^2$, os dois fatores do membro direito contribuem, mas o prefator não se anula. Segue que
+\begin{equation}\label{eq:mult-duplas}
+    m_\omega(P)=m_{\omega^2}(P)=2-0=2.
+\end{equation}
+As demais seis raízes pertencem apenas ao fator $x^{12}-1$ e não anulam o prefator, de modo que cada uma tem multiplicidade $1-0=1$. A contagem final é
+\begin{equation}\label{eq:contagem-mult}
+    6\cdot 1+2\cdot 2=10.
+\end{equation}
+A equação \eqref{eq:contagem-mult} confirma que essas raízes esgotam as soluções, conforme a Subseção~\ref{sec:teoremas-prelim}, e encerra a demonstração do teorema.
+\end{proof}
+
+\begin{observacao}[Critério da derivada]
+Uma raiz $\alpha$ de um polinômio $F$ é simples se, e somente se, $F'(\alpha)\neq0$. Isso decorre de \eqref{eq:multiplicidade-prelim}: para $m=1$, $F'(\alpha)=H(\alpha)\neq0$; para $m\geq2$, a derivada se anula. No caso de $x^n-1$, a derivada é $nx^{n-1}$, que não se anula em nenhuma raiz, pois $\alpha^n=1$ implica $\alpha\neq0$.
+\end{observacao}
+
+\medskip
+\noindent\textit{Verificação direta a partir dos fatores.} O fator $1+x^4+x^8$ tem grau $8$ e oito raízes distintas, e o fator $1+x+x^2$ tem grau $2$ e duas raízes distintas. Pelo Teorema Fundamental da Álgebra, na forma de \eqref{eq:tfa-prelim}, todas são simples em seus respectivos fatores. Como $\omega^3=1$ e $(\omega^2)^3=1$,
+\begin{equation}\label{eq:quartas-omega}
+    \omega^4=\omega,\qquad (\omega^2)^4=\omega^2.
+\end{equation}
+As duas raízes do primeiro fator também satisfazem $x^4=t$ para os valores de $t$ em \eqref{eq:substituicao}. Pela aditividade das multiplicidades em um produto (Subseção~\ref{sec:teoremas-prelim}), cada raiz comum aos dois fatores tem multiplicidade $1+1=2$ em $P$, enquanto cada raiz de apenas um fator tem multiplicidade $1$. Portanto, $\omega$ e $\omega^2$ são duplas, e as outras seis são simples.
+
+\Needspace{6\baselineskip}
+\subsection{Classificação das soluções}
+
+Utilizaremos a ordem multiplicativa definida na Subseção~\ref{sec:raizes-unidade}. Na Tabela~\ref{tab:raizes}, o argumento determina a forma algébrica pela notação exponencial \eqref{eq:euler-prelim}; a ordem identifica $\Phi_d$ (Seção~\ref{sec:ciclotomia}); a origem e a multiplicidade indicam em quais fatores a raiz ocorre e quantas vezes.
+
+Os argumentos são múltiplos de $\pi/6$, excluídos $0$, $\pi/2$, $\pi$ e $3\pi/2$. Escrevendo $x=e^{ij\pi/6}$, com $j$ distinto do índice $k$ de \eqref{eq:raizes-quartas}, a condição $x^d=1$ exige que o argumento de $x^d$ seja múltiplo de $2\pi$:
+\begin{equation}\label{eq:condicao-ordem}
+    e^{ijd\pi/6}=1\quad\Longleftrightarrow\quad
+    12\mid jd.
+\end{equation}
+O símbolo $12\mid jd$ significa que $jd$ é um múltiplo inteiro de $12$. Escrevamos $g=\mdc(j,12)$, o máximo divisor comum de $j$ e $12$. Então $12\mid jd$ equivale a $(12/g)\mid (j/g)d$. Como $\mdc(j/g,12/g)=1$, o lema de Euclides (se $a\mid bc$ e $\mdc(a,b)=1$, então $a\mid c$) implica $(12/g)\mid d$. Reciprocamente, $d=12/g$ satisfaz a condição, pois $j(12/g)=12(j/g)$. Assim, a menor solução inteira positiva de \eqref{eq:condicao-ordem} é
+\begin{equation}\label{eq:ordem-formula}
+    d=\frac{12}{\mdc(j,12)}.
+\end{equation}
+Essa fórmula permite calcular todas as ordens registradas na tabela.
+
+\begin{table}[!t]
+\centering
+\caption{Oito raízes distintas de $P$, em ordem crescente de argumento. A ordem é dada por \eqref{eq:ordem-formula}; $k$ e o sinal referem-se a \eqref{eq:raizes-quartas}. As raízes comuns aos dois fatores são duplas.}
+\label{tab:raizes}
+\small
+\renewcommand{\arraystretch}{1.6}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}cccc>{\centering\arraybackslash}Xc@{}}
+\toprule
+\textbf{Radianos} & \textbf{Graus} & \textbf{Forma algébrica} & \textbf{Ordem} & \textbf{Origem na fatoração} & \textbf{Multiplicidade} \\
+\midrule
+$\pi/6$   & $30^\circ$  & $\frac{\sqrt{3}}{2} + \frac{1}{2}i$  & $12$ & Fator 2 ($k = 0$, sinal $+$)        & $1$ \\
+$\pi/3$   & $60^\circ$  & $\frac{1}{2} + \frac{\sqrt{3}}{2}i$  & $6$  & Fator 2 ($k = 1$, sinal $-$)        & $1$ \\
+$2\pi/3$  & $120^\circ$ & $-\frac{1}{2} + \frac{\sqrt{3}}{2}i$ & $3$  & Fatores 1 e 2 ($k = 1$, sinal $+$)  & $2$ \\
+$5\pi/6$  & $150^\circ$ & $-\frac{\sqrt{3}}{2} + \frac{1}{2}i$ & $12$ & Fator 2 ($k = 2$, sinal $-$)        & $1$ \\
+$7\pi/6$  & $210^\circ$ & $-\frac{\sqrt{3}}{2} - \frac{1}{2}i$ & $12$ & Fator 2 ($k = 2$, sinal $+$)        & $1$ \\
+$4\pi/3$  & $240^\circ$ & $-\frac{1}{2} - \frac{\sqrt{3}}{2}i$ & $3$  & Fatores 1 e 2 ($k = 3$, sinal $-$)  & $2$ \\
+$5\pi/3$  & $300^\circ$ & $\frac{1}{2} - \frac{\sqrt{3}}{2}i$  & $6$  & Fator 2 ($k = 3$, sinal $+$)        & $1$ \\
+$11\pi/6$ & $330^\circ$ & $\frac{\sqrt{3}}{2} - \frac{1}{2}i$  & $12$ & Fator 2 ($k = 0$, sinal $-$)        & $1$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Por exemplo, para $j=4$, $2$ e $1$, os máximos divisores comuns com $12$ são $4$, $2$ e $1$, fornecendo ordens $3$, $6$ e $12$. Ordem e multiplicidade são distintas: a raiz de argumento $120^\circ$ tem ordem $3$, mas multiplicidade $2$. As linhas de $30^\circ$ e $330^\circ$ representam um par conjugado, assim como os outros três pares simétricos em relação ao eixo real. A Figura~\ref{fig:argand} evidencia essa simetria.
+
+\Needspace{5\baselineskip}
+\section{Interpretação geométrica e estrutura ciclotômica}\label{sec:geometria}
+
+Todas as soluções têm módulo $1$. A identidade polinomial \eqref{eq:identidade} permite interpretar sua distribuição na circunferência unitária \cite{needham}. Como verificação direta, as quatro raízes quartas da unidade não anulam $P$:
+\begin{equation}\label{eq:avaliacoes}
+    P(1) = 9, \qquad P(-1) = 3, \qquad P(i) = 3i, \qquad P(-i) = -3i.
+\end{equation}
+
+\textit{Dodecágono regular e quadrado inscrito.} As doze raízes de $x^{12}-1$ são os vértices de um dodecágono regular, separados por $\pi/6$ ($30^\circ$). O fator $x^4-1$ cancela uma ocorrência de cada vértice do quadrado inscrito, isto é, $1$, $i$, $-1$ e $-i$, nos ângulos $0$, $\pi/2$, $\pi$ e $3\pi/2$. Restam oito vértices fora dos eixos.
+
+\textit{Sobreposição das raízes cúbicas da unidade.} O triângulo equilátero inscrito representa as raízes de $x^3-1$: $1$, $\omega$ e $\omega^2$. O fator $x-1$ da identidade \eqref{eq:identidade} cancela a ocorrência de $1$ proveniente do triângulo, enquanto $x^4-1$ cancela a ocorrência proveniente do dodecágono. Como $3$ divide $12$, mas não divide $4$, os outros dois vértices do triângulo coincidem com vértices do dodecágono e não são cancelados. Ambos têm multiplicidade $2$.
+
+O painel (a) da Figura~\ref{fig:argand} mostra os três polígonos; o painel (b) classifica os oito vértices que sobrevivem. Em ambos os painéis, os eixos representam as partes real e imaginária de $x$.
+
+\begin{figure}[!t]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1.90cm,y=1.90cm,font=\footnotesize]
+    \RootAxes
+    \Dodecagon
+    \draw[accentred,thick,densely dashed] (0:1)--(90:1)--(180:1)--(270:1)--cycle;
+    \draw[trianglecolor,thick] (0:1)--(120:1)--(240:1)--cycle;
+    \RootMarkers
+    \node[accentred,above] at (1.18,0.05) {$1$};
+    \node[accentred,left] at (-0.05,1.16) {$i$};
+    \node[accentred,above] at (-1.18,0.05) {$-1$};
+    \node[accentred,left] at (-0.05,-1.13) {$-i$};
+    \node[primaryblue,anchor=south east] at (120:1.11) {$\omega$};
+    \node[primaryblue,anchor=north east] at (240:1.11) {$\omega^2$};
+\end{tikzpicture}
+\caption{Construção pelos três polígonos.}\label{fig:poligonos}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[x=1.90cm,y=1.90cm,font=\footnotesize]
+    \RootAxes
+    \Dodecagon
+    \RootMarkers
+    \node[accentred,above] at (1.18,0.05) {$1$};
+    \node[accentred,left] at (-0.05,1.16) {$i$};
+    \node[accentred,above] at (-1.18,0.05) {$-1$};
+    \node[accentred,left] at (-0.05,-1.13) {$-i$};
+    \foreach \a/\lab/\anc in {30/{\pi/6}/south west,150/{5\pi/6}/south east,210/{7\pi/6}/north east,330/{11\pi/6}/north west}{
+       \node[primaryblue,anchor/.expanded=\anc] at (\a:1.05) {$\lab$};
+    }
+    \node[accentteal,anchor=south west] at (60:1.04) {$\pi/3$};
+    \node[accentteal,anchor=north west] at (300:1.04) {$5\pi/3$};
+    \node[primaryblue,anchor=south east] at (120:1.04) {$2\pi/3$};
+    \node[primaryblue,anchor=north east] at (240:1.04) {$4\pi/3$};
+\end{tikzpicture}
+\caption{Classificação das raízes de $P$.}\label{fig:classificacao}
+\end{subfigure}
+\caption{Construção e classificação no plano de Argand--Gauss. (a) Dodecágono azul, quadrado vermelho tracejado e triângulo ocre. (b) Círculos azuis preenchidos: ordem $12$; quadrados verde-petróleo: ordem $6$; círculos azuis com duplo contorno: ordem $3$ (multiplicidade $2$). Em ambos os painéis, as cruzes vermelhas assinalam os quatro pontos excluídos.}
+\label{fig:argand}
+\end{figure}
+\FloatBarrier
+
+Os dois vértices com duplo contorno são comuns ao triângulo e ao dodecágono; os outros seis aparecem apenas uma vez. A próxima subseção associa cada classe de vértices a um fator polinomial.
+
+\Needspace{5\baselineskip}
+\subsection{Estrutura ciclotômica e ordem multiplicativa}\label{sec:ciclotomia}
+
+Com a definição de raiz primitiva da Subseção~\ref{sec:raizes-unidade}, para cada inteiro positivo $n$, o \textbf{polinômio ciclotômico} $\Phi_n(x)$ é o polinômio mônico cujas raízes simples são exatamente as raízes $n$-ésimas primitivas da unidade \cite[capítulo~VI, seção~3]{lang}:
+\begin{equation}\label{eq:cyclotomic-definition}
+    \Phi_n(x)=\prod_{\substack{1\leq k\leq n\\\mdc(k,n)=1}}\left(x-e^{2\pi i k/n}\right).
+\end{equation}
+
+A condição $\mdc(k,n)=1$ seleciona os argumentos das raízes de ordem $n$. Para identificar os fatores ciclotômicos de $P$, retomemos a fatoração \eqref{eq:fatorada}: seu segundo fator pode ser decomposto pela identidade $A^2-B^2=(A+B)(A-B)$, aplicada duas vezes.
+
+O quadrado de $x^4+1$ contém o termo cruzado $2x^4$; subtraímos $x^4$ para recuperar o trinômio original. Pela diferença de quadrados, com $A=x^4+1$ e $B=x^2$, segue que
+\begin{equation}\label{eq:diferenca-quadrados}
+    1 + x^4 + x^8 = (x^4 + 1)^2 - x^4 = (x^4 + x^2 + 1)(x^4 - x^2 + 1).
+\end{equation}
+
+O primeiro fator de \eqref{eq:diferenca-quadrados} tem a mesma estrutura, agora em potências de $x^2$. Repetindo o procedimento com $A=x^2+1$ e $B=x$, obtemos
+\begin{equation}\label{eq:fatores-quadraticos}
+    x^4 + x^2 + 1 = (x^2 + 1)^2 - x^2 = (x^2 + x + 1)(x^2 - x + 1).
+\end{equation}
+\noindent Obtêm-se, assim, dois fatores quadráticos e um fator de grau quatro.
+
+O fator $x^2+x+1$ é $\Phi_3(x)$, pois suas duas raízes têm ordem $3$. As raízes de $x^2-x+1$ são $e^{\pm i\pi/3}$, ambas de ordem $6$, identificando $\Phi_6(x)$. Dos oito zeros do segundo fator (Seção~\ref{sec:fator2}), os quatro que não pertencem aos dois fatores quadráticos têm ordem $12$. Como $x^4-x^2+1$ é mônico de grau quatro e contém precisamente esses zeros, ele coincide com $\Phi_{12}(x)$.
+
+A identidade polinomial $(x^4-1)(1+x^4+x^8)=x^{12}-1$ vale para todo $x\in\mathbb C$, sem qualquer restrição. Portanto, $1+x^4+x^8$ é o produto $\Phi_3(x)\Phi_6(x)\Phi_{12}(x)$. O primeiro fator de \eqref{eq:fatorada} é uma segunda ocorrência de $\Phi_3(x)$. Multiplicando os dois fatores originais, obtemos a decomposição ciclotômica completa de $P$:
+\begin{equation}\label{eq:decomposicao}
+    P(x) = \Phi_3(x)^2 \, \Phi_6(x) \, \Phi_{12}(x).
+\end{equation}
+
+Em \eqref{eq:decomposicao}, o índice de cada fator ciclotômico determina a ordem multiplicativa de suas raízes, enquanto o expoente determina a multiplicidade. Assim, o quadrado de $\Phi_3$ faz com que cada raiz cúbica primitiva apareça duas vezes, sem alterar sua posição. Os graus de $\Phi_3$, $\Phi_6$ e $\Phi_{12}$ são, respectivamente, $2$, $2$ e $4$; logo,
+\begin{equation}\label{eq:grau-ciclotomico}
+    \grau(P)=2\grau(\Phi_3)+\grau(\Phi_6)+\grau(\Phi_{12})
+          =2\cdot2+2+4=10.
+\end{equation}
+\nopagebreak[4]
+Essa igualdade confirma a contagem por meio dos graus dos fatores.
+
+\begin{observacao}[Álgebra abstrata]\label{obs:irredutibilidade}
+Cada $\Phi_n(x)$ é irredutível sobre o corpo dos números racionais $\mathbb Q$, isto é, não pode ser escrito como produto de dois polinômios de grau positivo com coeficientes racionais. Trata-se de um teorema geral dos polinômios ciclotômicos \cite[capítulo~VI, seção~3, Teorema~3.1]{lang}; não é necessário utilizá-lo para obter \eqref{eq:decomposicao} ou calcular as raízes.
+\end{observacao}
+
+\Needspace{5\baselineskip}
+\subsection{Exemplos: os polinômios ciclotômicos de índices 3, 6 e 12}\label{sec:exemplos-ciclotomia}
+
+A definição \eqref{eq:cyclotomic-definition} permite construir diretamente cada um dos três fatores que aparecem em \eqref{eq:decomposicao}. O procedimento consiste em identificar os inteiros coprimos com o índice $n$, escrever as raízes primitivas correspondentes e agrupar os fatores associados a pares conjugados.
+
+\medskip
+\noindent\textit{Índice 3.} Os inteiros $1$ e $2$ são os únicos, entre $1$ e $3$, coprimos com $3$. As raízes primitivas são $\omega=e^{2\pi i/3}$ e $\omega^2=e^{4\pi i/3}=\overline\omega$. De acordo com a definição, o polinômio é
+\begin{equation}\label{eq:exemplo-phi3}
+\begin{aligned}
+   \Phi_3(x)&=(x-\omega)(x-\overline\omega)\\
+            &=x^2-(\omega+\overline\omega)x+\omega\overline\omega.
+\end{aligned}
+\end{equation}
+Como as raízes têm módulo unitário, seu produto é $1$. A soma é duas vezes a parte real de $\omega$:
+\begin{equation}\label{eq:exemplo-phi3-soma}
+   \omega+\overline\omega=2\cos(2\pi/3)=-1,\qquad \omega\overline\omega=1.
+\end{equation}
+Substituindo essas duas identidades no produto anterior, obtemos
+\begin{equation}\label{eq:exemplo-phi3-final}
+   \Phi_3(x)=x^2+x+1.
+\end{equation}
+O sinal positivo do termo linear decorre da parte real negativa das duas raízes. É precisamente o fator que aparece ao quadrado na decomposição de $P$.
+
+\medskip
+\noindent\textit{Índice 6.} Tomemos agora $n=6$. Entre os inteiros de $1$ a $6$, somente $1$ e $5$ são coprimos com $6$. Portanto, as raízes primitivas correspondem aos argumentos $\pi/3$ e $5\pi/3$. Escrevendo $\zeta=e^{i\pi/3}$, a segunda raiz é $\overline{\zeta}=e^{-i\pi/3}$, o conjugado complexo da primeira. O produto dos fatores lineares da definição fornece
+\begin{equation}\label{eq:exemplo-phi6}
+\begin{aligned}
+    \Phi_6(x)&=(x-e^{i\pi/3})(x-e^{5\pi i/3})\\
+             &=(x-\zeta)(x-\overline{\zeta})\\
+             &=x^2-(\zeta+\overline{\zeta})x+\zeta\overline{\zeta}.
+\end{aligned}
+\end{equation}
+Como as duas raízes são conjugadas e têm módulo unitário, a soma é duas vezes a parte real de $\zeta$ e o produto é o quadrado de seu módulo. Explicitamente,
+\begin{equation}\label{eq:exemplo-soma-produto}
+    \zeta+\overline{\zeta}=2\cos(\pi/3)=1,\qquad
+    \zeta\overline{\zeta}=|\zeta|^2=1.
+\end{equation}
+Substituindo esses valores em \eqref{eq:exemplo-phi6}, obtemos
+\begin{equation}\label{eq:exemplo-phi6-final}
+    \Phi_6(x)=x^2-x+1.
+\end{equation}
+Recuperamos exatamente o segundo fator quadrático de \eqref{eq:fatores-quadraticos}. As raízes correspondentes são as de argumentos $60^\circ$ e $300^\circ$ da Tabela~\ref{tab:raizes}. O exemplo mostra como a condição aritmética de coprimalidade se traduz na expressão algébrica do fator.
+
+\medskip
+\noindent\textit{Índice 12.} Para $n=12$, os inteiros coprimos com $12$ são $1$, $5$, $7$ e $11$. As quatro raízes primitivas têm argumentos $\pi/6$, $5\pi/6$, $7\pi/6$ e $11\pi/6$. Para evitar a expansão direta de quatro fatores lineares, agrupamos os conjugados. O primeiro par é formado por $e^{\pm i\pi/6}$ e o segundo por $e^{\pm 5i\pi/6}$. A notação exponencial \eqref{eq:euler-prelim} fornece
+\begin{equation}\label{eq:exemplo-phi12-pares}
+\begin{aligned}
+ (x-e^{i\pi/6})(x-e^{-i\pi/6})&=x^2-\sqrt{3}\,x+1,\\
+ (x-e^{5i\pi/6})(x-e^{-5i\pi/6})&=x^2+\sqrt{3}\,x+1.
+\end{aligned}
+\end{equation}
+Nos dois pares, o produto das raízes é $1$. As somas são, respectivamente, $2\cos(\pi/6)=\sqrt{3}$ e $2\cos(5\pi/6)=-\sqrt{3}$. O produto dos fatores quadráticos da equação \eqref{eq:exemplo-phi12-pares} é, então,
+\begin{equation}\label{eq:exemplo-phi12}
+\begin{aligned}
+ \Phi_{12}(x)&=(x^2-\sqrt{3}\,x+1)(x^2+\sqrt{3}\,x+1)\\
+            &=(x^2+1)^2-3x^2\\
+            &=x^4-x^2+1.
+\end{aligned}
+\end{equation}
+Em geral, uma raiz unitária de argumento $\theta$ e seu conjugado produzem o fator real $x^2-2x\cos\theta+1$. Em $\Phi_{12}$, os cossenos opostos eliminam as potências ímpares; o produto recupera o fator de grau quatro de \eqref{eq:diferenca-quadrados}.
+
+A Figura~\ref{fig:exemplos-ciclotomia} mostra as raízes primitivas: cada marcador colorido corresponde a uma raiz simples do polinômio indicado. Seu número coincide com o grau do fator.
+
+\begin{figure}[htbp]
+\centering
+\foreach \nn/\angles/\col/\labeltext in {3/{120,240}/primaryblue/{x^2+x+1},6/{60,300}/accentteal/{x^2-x+1},12/{30,150,210,330}/primaryblue/{x^4-x^2+1}}{%
+\begin{minipage}[t]{.32\textwidth}
+\centering
+\begin{tikzpicture}[x=1.48cm,y=1.48cm,font=\footnotesize]
+  \path[use as bounding box] (-1.33,-1.26) rectangle (1.33,1.36);
+  \draw[->,gray!65,thin] (-1.18,0)--(1.22,0);
+  \draw[->,gray!65,thin] (0,-1.18)--(0,1.22);
+  \draw[gray!75] (0,0) circle (1);
+  \foreach \j in {1,...,\nn}{\fill[gray!65] ({360*\j/\nn}:1) circle (1.5pt);}
+  \foreach \a in \angles{
+    \ifnum\nn=6
+      \fill[\col] (\a:1) ++(-2pt,-2pt) rectangle ++(4pt,4pt);
+    \else
+      \fill[\col] (\a:1) circle (2.15pt);
+    \fi
+    \node[\col] at (\a:1.22) {$\a^\circ$};
+  }
+  \node[anchor=west] at (.05,1.18) {$\Phi_{\nn}$};
+\end{tikzpicture}
+\par\small $\Phi_{\nn}(x)=\labeltext$
+\end{minipage}\hfill}
+\caption{Raízes primitivas das ordens $3$, $6$ e $12$. Pontos cinza: soluções de $x^n=1$ de ordem estritamente menor que $n$. Os polinômios indicados abaixo das circunferências têm graus $2$, $2$ e $4$, respectivamente.}
+\label{fig:exemplos-ciclotomia}
+\end{figure}
+
+Os pontos cinza são raízes não primitivas no painel: o ponto de argumento $60^\circ$, por exemplo, tem ordem $6$, não $12$. Como cada raiz possui uma única ordem, as classes de raízes primitivas de ordens distintas são disjuntas.
+
+As raízes de $P$ são exatamente as raízes décimas segundas da unidade cuja ordem não divide $4$: duas de ordem $3$ (duplas), duas de ordem $6$ e quatro de ordem $12$ (simples). São oito posições distintas e dez raízes contadas com multiplicidade.
+
+\FloatBarrier
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{katzparshall} Katz, Victor J.; Parshall, Karen Hunger. \textit{Taming the Unknown: A History of Algebra from Antiquity to the Early Twentieth Century}. Princeton University Press, 2014.
+\bibitem{stewart} Stewart, Ian. \textit{Galois Theory}. 4.ª edição. Chapman and Hall/CRC, 2015.
+\bibitem{iezzi} Iezzi, Gelson. \textit{Fundamentos de matemática elementar, 6: complexos, polinômios, equações}. 8.ª edição. Atual, São Paulo, 2013.
+\bibitem{needham} Needham, Tristan. \textit{Visual Complex Analysis}. Clarendon Press, Oxford, 1997.
+\bibitem{prasolov} Prasolov, Victor V. \textit{Polynomials}. Algorithms and Computation in Mathematics, 11. Springer, 2004.
+\bibitem{dummit} Dummit, David S.; Foote, Richard M. \textit{Abstract Algebra}. 3.ª edição. Wiley, 2004.
+\bibitem{lang} Lang, Serge. \textit{Algebra}. 3.ª edição revisada. Graduate Texts in Mathematics, 211. Springer, 2002.
+\end{thebibliography}
+\end{document}
