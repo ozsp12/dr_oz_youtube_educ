@@ -12,6 +12,17 @@ A nota parte do problema de demonstrar que a soma dos quadrados de dois inteiros
 - [Código-fonte LaTeX](nota_ternas_pitagoricas_v4_revisada.tex) — arquivo autocontido, compilável com pdfLaTeX.
 - [Relatório da revisão matemática e editorial](REVISAO.md).
 
+## Apresentação e narração
+
+A apresentação didática para o ensino médio contém 14 slides em PowerPoint editável, com revelação progressiva das demonstrações nos slides 6, 11, 12 e 13. O roteiro em português brasileiro foi preparado para gravação de voz no ElevenLabs, com expressões matemáticas redigidas por extenso.
+
+- [PowerPoint completo — 14 slides editáveis](Apresentacao_Ternas_Pitagoricas_14_Slides_Editavel_v6.pptx)
+- [Roteiro de narração completo](roteiro_elevenlabs/roteiro_completo.txt)
+- [Roteiros individuais (14 arquivos)](roteiro_elevenlabs/)
+- [Pacote ZIP de roteiros para ElevenLabs](Roteiro_ElevenLabs_Ternas_Pitagoricas_14_Slides.zip)
+
+Os 14 arquivos `slide_01.txt` a `slide_14.txt` contêm apenas a locução correspondente à lâmina, para importação individual. O roteiro não contém áudios sintetizados.
+
 ## Compilação local
 
 ```bash

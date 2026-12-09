@@ -1,0 +1,73 @@
+ROTEIRO DE NARRAÇÃO — PARIDADE, CONGRUÊNCIAS E TERNAS PITAGÓRICAS
+Baseado na apresentação de 14 slides e na nota de aula de Osvaldo L. Santos-Pereira.
+Português brasileiro. Cada arquivo de slide contém apenas a fala, pronta para colar no ElevenLabs.
+
+SLIDE 01 — Introdução
+
+Nesta aula, vamos começar com uma pergunta simples: por que não existe um triângulo retângulo com os três lados inteiros e os dois catetos ímpares? Para investigar essa questão, vamos combinar duas ideias: o estudo dos restos das divisões e o teorema de Pitágoras. Aqui vemos um exemplo conhecido: um triângulo com catetos três e quatro e hipotenusa cinco. Três ao quadrado, mais quatro ao quadrado, é igual a cinco ao quadrado. Mas repare: um dos catetos é par. Será que isso acontece por acaso? Ao longo da aula, vamos demonstrar que não. E veremos como uma pergunta sobre números inteiros nos conduz à geometria de uma circunferência.
+
+
+SLIDE 02 — O problema
+
+Vamos formular o problema. Se escolhermos dois números inteiros ímpares, a soma de seus quadrados poderá ser outro quadrado perfeito? Um quadrado perfeito é o resultado de multiplicar um inteiro por ele mesmo: um, quatro, nove, dezesseis e vinte e cinco são exemplos. Na tabela, testamos alguns pares de ímpares. Um ao quadrado mais um ao quadrado resulta em dois. Três ao quadrado mais cinco ao quadrado resulta em trinta e quatro. Nenhum dos resultados apresentados é um quadrado perfeito. Em contraste, três ao quadrado mais quatro ao quadrado é vinte e cinco, que é cinco ao quadrado. A diferença é que quatro é par. Porém, testar exemplos não constitui demonstração. Precisamos de um argumento que funcione para todos os inteiros ímpares.
+
+
+SLIDE 03 — Paridade
+
+A primeira ferramenta é a paridade: todo número inteiro é par ou ímpar. Um número par pode ser escrito como duas vezes um inteiro. Um número ímpar, como duas vezes um inteiro mais um. Na figura, seis pontos formam três pares, sem sobra. Cinco pontos formam dois pares, sobrando um ponto. Quando elevamos um ímpar ao quadrado, o resultado continua ímpar. Assim, a soma dos quadrados de dois ímpares é par. Mas isso ainda não resolve o problema, porque existem quadrados perfeitos pares. Trinta e seis, por exemplo, é seis ao quadrado; sessenta e quatro é oito ao quadrado. A paridade distingue apenas duas possibilidades. Agora, precisamos examinar os restos da divisão por quatro.
+
+
+SLIDE 04 — Aritmética modular
+
+A aritmética modular é uma maneira de estudar os números observando apenas o resto de uma divisão. Quando dividimos um inteiro por quatro, os únicos restos possíveis são zero, um, dois e três. Pense num relógio com quatro posições. Os números oito e doze correspondem ao resto zero; cinco e nove, ao resto um; quatorze e dezoito, ao resto dois; sete e onze, ao resto três. Escrever que a é congruente a b, módulo quatro, significa que a e b deixam o mesmo resto ao serem divididos por quatro. Podemos também somar os restos: nove e vinte e cinco deixam resto um; portanto, a soma, trinta e quatro, deixa resto dois. É como avançar três posições a partir da posição três e chegar à posição dois.
+
+
+SLIDE 05 — Quadrados módulo quatro
+
+Agora vem a observação central. Quando elevamos um número inteiro ao quadrado, qual pode ser o resto da divisão por quatro? Se o número é par, escrevemos duas vezes cá. Seu quadrado é quatro vezes cá ao quadrado; portanto, é divisível por quatro e deixa resto zero. No desenho da esquerda, dezesseis pontos se organizam em quatro grupos de quatro. Para um número ímpar, escrevemos duas vezes cá mais um. Ao elevar essa expressão ao quadrado, obtemos quatro vezes cá vezes cá mais um, mais um. O primeiro termo é divisível por quatro; sobra apenas um. No desenho da direita, os vinte e cinco pontos formam quatro grupos de seis e um ponto central. Conclusão: o resto de um quadrado inteiro é sempre zero ou um. Nunca dois.
+
+
+SLIDE 06 — Demonstração
+
+Vamos aplicar esse resultado diretamente ao problema. Primeiro, suponha que a seja ímpar. Então a ao quadrado deixa resto um na divisão por quatro. Segundo, suponha que b também seja ímpar. Pelo mesmo argumento, b ao quadrado também deixa resto um. Terceiro, somamos esses restos: um mais um é dois. Logo, a ao quadrado mais b ao quadrado deixa resto dois na divisão por quatro. Mas acabamos de provar que um quadrado perfeito só pode deixar resto zero ou um. Portanto, a soma dos quadrados de dois inteiros ímpares não pode ser um quadrado perfeito. Essa é uma demonstração completa: não depende de testar valores particulares e vale para quaisquer dois inteiros ímpares.
+
+
+SLIDE 07 — Ternas pitagóricas
+
+A equação de Pitágoras diz que a soma dos quadrados dos catetos é igual ao quadrado da hipotenusa. Quando os três comprimentos são inteiros positivos, chamamos a sequência de terna pitagórica. Três, quatro e cinco formam a terna mais conhecida. Ela é primitiva porque os três números não têm nenhum divisor comum maior que um. Se multiplicarmos todos os lados por dois, obtemos seis, oito e dez. O novo triângulo tem exatamente a mesma forma, mas seus lados são o dobro dos anteriores. Essa segunda terna não é primitiva, porque dois divide todos os seus membros. Essa distinção será importante: podemos estudar primeiro as ternas primitivas e depois obter as demais multiplicando seus lados por um mesmo inteiro positivo.
+
+
+SLIDE 08 — Consequência geométrica
+
+O que nossa demonstração nos diz sobre os catetos de uma terna primitiva? Há três possibilidades. Na primeira, os dois catetos seriam ímpares. Isso é impossível, como já demonstramos. Na segunda, os dois seriam pares. Nesse caso, a soma de seus quadrados seria par e a hipotenusa também teria de ser par. Assim, os três lados teriam o divisor comum dois, e a terna não seria primitiva. Resta a terceira possibilidade: um cateto par e outro ímpar. Portanto, em toda terna pitagórica primitiva os catetos têm paridades opostas. E mesmo numa terna não primitiva, dois catetos ímpares continuam impossíveis. A restrição aritmética tem uma consequência geométrica direta.
+
+
+SLIDE 09 — Pontos racionais
+
+Agora vamos transformar o problema geométrico em um problema sobre pontos. Começamos com a igualdade de Pitágoras: a ao quadrado mais b ao quadrado é igual a c ao quadrado. Dividimos os dois lados por c ao quadrado, que é positivo. Obtemos: a sobre c, tudo ao quadrado, mais b sobre c, tudo ao quadrado, é igual a um. Essa é a equação da circunferência de raio um, centrada na origem. Portanto, cada terna pitagórica determina um ponto dessa circunferência cujas coordenadas são frações de inteiros. Por exemplo, a terna três, quatro, cinco determina o ponto de coordenadas três quintos e quatro quintos. Chamamos esse ponto de racional. Assim, encontrar ternas pitagóricas está ligado a encontrar pontos racionais sobre a circunferência.
+
+
+SLIDE 10 — Método das cordas
+
+Como podemos encontrar esses pontos racionais de maneira sistemática? Começamos com a circunferência de raio um e fixamos o ponto de coordenadas menos um e zero, chamado ponto E. Em seguida, traçamos uma reta que passa por E. Sua inclinação é representada pela letra t. A equação dessa reta é: y igual a t vezes x mais um, entre parênteses. Quando x vale zero, a reta encontra o eixo vertical no ponto de coordenadas zero e t. A reta também encontra a circunferência em outro ponto, chamado P. O detalhe importante é o seguinte: se escolhermos t como uma fração, as coordenadas desse segundo ponto também serão frações. É uma ponte entre uma construção geométrica e a aritmética.
+
+
+SLIDE 11 — Exemplo de construção
+
+Vamos fazer a construção com um valor específico: a inclinação da reta será um meio. A equação fica: y igual a x mais um, dividido por dois. Substituímos essa expressão na equação da circunferência e obtemos: x ao quadrado mais o quadrado de x mais um, dividido por quatro, é igual a um. Multiplicando por quatro e reorganizando, encontramos cinco x ao quadrado, mais dois x, menos três, igual a zero. Essa expressão se fatora como cinco x menos três, vezes x mais um, igual a zero. Uma solução é x igual a menos um: nosso ponto inicial. A outra é x igual a três quintos. Substituindo na reta, y vale quatro quintos. Multiplicando as duas coordenadas pelo denominador comum, cinco, recuperamos a terna três, quatro, cinco.
+
+
+SLIDE 12 — O caso geral
+
+O exemplo anterior não é isolado. A mesma construção funciona para qualquer inclinação racional, representada por t. Resolvendo a interseção da reta com a circunferência, obtemos duas expressões. A coordenada x é um menos t ao quadrado, dividido por um mais t ao quadrado. A coordenada y é dois t, dividido por um mais t ao quadrado. Agora escrevemos t como a fração ene sobre eme, com eme maior que ene e ambos positivos. Substituindo e simplificando, x fica igual a eme ao quadrado menos ene ao quadrado, dividido por eme ao quadrado mais ene ao quadrado. E y fica igual a duas vezes eme vezes ene, dividido pelo mesmo denominador. Os dois numeradores e o denominador comum fornecem três comprimentos que satisfazem o teorema de Pitágoras.
+
+
+SLIDE 13 — Fórmula de Euclides
+
+Chegamos à fórmula clássica de Euclides. Escolhemos dois inteiros positivos, eme e ene, com eme maior que ene. O primeiro cateto é eme ao quadrado menos ene ao quadrado. O segundo cateto é duas vezes eme vezes ene. A hipotenusa é eme ao quadrado mais ene ao quadrado. Por que funciona? Ao somarmos os quadrados dos dois catetos, os termos se reorganizam exatamente no quadrado da hipotenusa. Para gerar uma terna primitiva, escolhemos eme e ene sem divisor comum maior que um e com paridades opostas. Por exemplo, dois e um produzem três, quatro e cinco; três e dois produzem cinco, doze e treze. Note ainda que o segundo cateto, duas vezes eme vezes ene, é sempre par. A fórmula torna visível a restrição que demonstramos no início.
+
+
+SLIDE 14 — Conclusão e exercício
+
+Vamos reunir as quatro ideias principais. Primeiro: o quadrado de qualquer inteiro deixa resto zero ou um na divisão por quatro. Segundo: a soma dos quadrados de dois inteiros ímpares deixa resto dois e, por isso, não pode ser um quadrado perfeito. Terceiro: num triângulo retângulo de lados inteiros, os dois catetos não podem ser ímpares ao mesmo tempo. Quarto: todas as ternas pitagóricas primitivas podem ser descritas pela fórmula de Euclides, que também surge de retas cortando uma circunferência. Para encerrar, fica um exercício: mostre que dois mil e vinte e sete não pode ser escrito como soma de dois quadrados inteiros. A dica é observar o resto de dois mil e vinte e sete na divisão por quatro e compará-lo aos restos possíveis de uma soma de quadrados.
+
